@@ -3,7 +3,8 @@
 All of them are in one archive, [`records.zip`](records.zip): 25 MB, 88 MB unpacked.
 
 The runs of the paper *An Agent-Ready Industrial Robot Controller: Programming Robots with AI Agents on the
-Operator's Path*. Agent: Claude Code with Claude Opus 5.5 at its highest effort.
+Operator's Path*, DOI [10.5281/zenodo.25635467](https://doi.org/10.5281/zenodo.25635467). Agent: Claude Code
+with Claude Opus 5.5 at its highest effort.
 
 | Folder | Runs | What |
 | :--- | ---: | :--- |
