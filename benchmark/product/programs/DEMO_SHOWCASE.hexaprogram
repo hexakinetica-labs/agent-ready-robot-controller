@@ -1,0 +1,201 @@
+{
+ "formatVersion": 9,
+ "program": {
+  "name": "DEMO_SHOWCASE",
+  "steps": [
+   {
+    "id": 0,
+    "type": "Comment",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "=== DEMO_SHOWCASE: motion vocabulary - LIN, ARC, SPLINE ==="
+   },
+   {
+    "id": 1,
+    "type": "MoveJ",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "APPROACH START",
+    "joint_target": [
+     11.08,
+     45.407,
+     56.259,
+     -0.0,
+     -100.852,
+     -11.080240099203174
+    ],
+    "speed_ratio": 40.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 2,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "LIN DESCEND",
+    "cart_target": {
+     "x": -918.976,
+     "y": -181.565,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 40.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 3,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "LIN EDGE",
+    "cart_target": {
+     "x": -398.976,
+     "y": -181.565,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 60.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 4,
+    "type": "MoveC",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "ARC",
+    "cart_target": {
+     "x": -398.976,
+     "y": 178.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "cart_via": {
+     "x": -318.976,
+     "y": -1.565,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 55.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 5,
+    "type": "MoveS",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "SPLINE P1",
+    "cart_target": {
+     "x": -508.976,
+     "y": 58.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 6,
+    "type": "MoveS",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "SPLINE P2",
+    "cart_target": {
+     "x": -598.976,
+     "y": 178.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 7,
+    "type": "MoveS",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "SPLINE P3",
+    "cart_target": {
+     "x": -718.976,
+     "y": 58.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 8,
+    "type": "MoveS",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "SPLINE P4",
+    "cart_target": {
+     "x": -818.976,
+     "y": 178.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 9,
+    "type": "MoveS",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "SPLINE P5",
+    "cart_target": {
+     "x": -918.976,
+     "y": 178.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 10,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "LIN RETREAT",
+    "cart_target": {
+     "x": -918.976,
+     "y": 178.435,
+     "z": 686.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 11,
+    "type": "Home",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "GO HOME",
+    "speed_ratio": 30.0
+   }
+  ]
+ }
+}

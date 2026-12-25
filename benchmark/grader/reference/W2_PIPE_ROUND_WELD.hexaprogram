@@ -1,0 +1,219 @@
+{
+    "formatVersion": 9,
+    "program": {
+        "name": "W2_ROUND",
+        "steps": [
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 0,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=LOW",
+                "id": 1,
+                "io_port": 5,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 30.0,
+                    "rz": 0.0,
+                    "x": -175.0,
+                    "y": 200.0,
+                    "z": 613.109
+                },
+                "comment": "Point 3",
+                "id": 2,
+                "speed_ratio": 100.0,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 30.0,
+                    "rz": 0.0,
+                    "x": -190.0,
+                    "y": 200.0,
+                    "z": 587.128
+                },
+                "comment": "Point 4",
+                "id": 3,
+                "speed_ratio": 10.0,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=HIGH",
+                "id": 4,
+                "io_port": 5,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT DI[6]=HIGH, 1.0 s, R4",
+                "condition": {
+                    "io_port": 6,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 0,
+                    "source": "DI",
+                    "trigger_on_state": true
+                },
+                "id": 5,
+                "timeout_flag_register": 4,
+                "tool_id": 0,
+                "type": "WaitDI",
+                "wait_duration_s": 1.0
+            },
+            {
+                "base_id": 0,
+                "comment": "IF R[4]=0 GOTO 1",
+                "condition": {
+                    "io_port": 0,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 4,
+                    "source": "REG",
+                    "trigger_on_state": true
+                },
+                "id": 6,
+                "jump_target_id": 1,
+                "tool_id": 0,
+                "type": "ConditionalJump"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=LOW",
+                "id": 7,
+                "io_port": 5,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "RETURN",
+                "id": 8,
+                "tool_id": 0,
+                "type": "Return"
+            },
+            {
+                "base_id": 0,
+                "comment": "LABEL 1",
+                "id": 1,
+                "jump_target_id": 0,
+                "tool_id": 0,
+                "type": "Label"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 30.0,
+                    "rz": 180.0,
+                    "x": -610.0,
+                    "y": 200.0,
+                    "z": 587.128
+                },
+                "cart_via": {
+                    "rx": 0.0002960908835311006,
+                    "ry": 29.998651380573964,
+                    "rz": 90.00109826839042,
+                    "x": -400.00577721061876,
+                    "y": 409.980765607385,
+                    "z": 587.1359999378767
+                },
+                "circ_angle": 360.0,
+                "comment": "Point 12",
+                "id": 10,
+                "speed_ratio": 5.1,
+                "tool_id": 4,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 30.0,
+                    "rz": 180.0,
+                    "x": -610.0,
+                    "y": 200.0,
+                    "z": 587.128
+                },
+                "cart_via": {
+                    "rx": 0.0002960908835311006,
+                    "ry": 29.998651380573964,
+                    "rz": 90.00109826839042,
+                    "x": -400.00577721061876,
+                    "y": 409.980765607385,
+                    "z": 587.1359999378767
+                },
+                "circ_angle": 11.0,
+                "comment": "Point 12",
+                "id": 11,
+                "speed_ratio": 5.1,
+                "tool_id": 4,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT",
+                "id": 12,
+                "tool_id": 0,
+                "type": "WaitTime",
+                "wait_duration_s": 0.5
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=LOW",
+                "id": 13,
+                "io_port": 5,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 30.0,
+                    "rz": 11.0,
+                    "x": -179.134,
+                    "y": 242.932,
+                    "z": 613.109
+                },
+                "comment": "Point 15",
+                "id": 14,
+                "speed_ratio": 10.0,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 15,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            }
+        ]
+    }
+}

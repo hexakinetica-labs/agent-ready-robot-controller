@@ -1,0 +1,281 @@
+{
+    "formatVersion": 9,
+    "program": {
+        "name": "W3_STITCH",
+        "steps": [
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 0,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=LOW",
+                "id": 1,
+                "io_port": 5,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET R[1]=0",
+                "id": 2,
+                "reg_index": 1,
+                "reg_value": 0,
+                "tool_id": 0,
+                "type": "SetVar"
+            },
+            {
+                "base_id": 0,
+                "comment": "LABEL 1",
+                "id": 1,
+                "jump_target_id": 0,
+                "tool_id": 0,
+                "type": "Label"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 45.0,
+                    "rz": 90.0,
+                    "x": -560.0,
+                    "y": -52.513,
+                    "z": 557.487
+                },
+                "comment": "Point 5",
+                "id": 4,
+                "point_offset": [
+                    {
+                        "distance_mm": -75.0,
+                        "register_index": 1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    }
+                ],
+                "speed_ratio": 100.0,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 45.0,
+                    "rz": 90.0,
+                    "x": -560.0,
+                    "y": -73.726,
+                    "z": 536.274
+                },
+                "comment": "Point 6",
+                "id": 5,
+                "point_offset": [
+                    {
+                        "distance_mm": -75.0,
+                        "register_index": 1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    }
+                ],
+                "speed_ratio": 10.0,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=HIGH",
+                "id": 6,
+                "io_port": 5,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT DI[6]=HIGH, 1.0 s, R4",
+                "condition": {
+                    "io_port": 6,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 0,
+                    "source": "DI",
+                    "trigger_on_state": true
+                },
+                "id": 7,
+                "timeout_flag_register": 4,
+                "tool_id": 0,
+                "type": "WaitDI",
+                "wait_duration_s": 1.0
+            },
+            {
+                "base_id": 0,
+                "comment": "IF R[4]=0 GOTO 2",
+                "condition": {
+                    "io_port": 0,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 4,
+                    "source": "REG",
+                    "trigger_on_state": true
+                },
+                "id": 8,
+                "jump_target_id": 2,
+                "tool_id": 0,
+                "type": "ConditionalJump"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=LOW",
+                "id": 9,
+                "io_port": 5,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "RETURN",
+                "id": 10,
+                "tool_id": 0,
+                "type": "Return"
+            },
+            {
+                "base_id": 0,
+                "comment": "LABEL 2",
+                "id": 2,
+                "jump_target_id": 0,
+                "tool_id": 0,
+                "type": "Label"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 45.0,
+                    "rz": 90.0,
+                    "x": -620.0,
+                    "y": -73.726,
+                    "z": 536.274
+                },
+                "comment": "Point 13",
+                "id": 12,
+                "point_offset": [
+                    {
+                        "distance_mm": -75.0,
+                        "register_index": 1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    }
+                ],
+                "speed_ratio": 0.8,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT",
+                "id": 13,
+                "tool_id": 0,
+                "type": "WaitTime",
+                "wait_duration_s": 0.5
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[5]=LOW",
+                "id": 14,
+                "io_port": 5,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 45.0,
+                    "rz": 90.0,
+                    "x": -620.0,
+                    "y": -52.513,
+                    "z": 557.487
+                },
+                "comment": "Point 16",
+                "id": 15,
+                "point_offset": [
+                    {
+                        "distance_mm": -75.0,
+                        "register_index": 1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    },
+                    {
+                        "distance_mm": 0.0,
+                        "register_index": -1
+                    }
+                ],
+                "speed_ratio": 10.0,
+                "tool_id": 4,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "INC R[1]",
+                "id": 16,
+                "reg_index": 1,
+                "tool_id": 0,
+                "type": "IncVar"
+            },
+            {
+                "base_id": 0,
+                "comment": "IF R[1]<5 GOTO 1",
+                "condition": {
+                    "io_port": 0,
+                    "op": "LT",
+                    "operand": 5,
+                    "register_index": 1,
+                    "source": "REG",
+                    "trigger_on_state": true
+                },
+                "id": 17,
+                "jump_target_id": 1,
+                "tool_id": 0,
+                "type": "ConditionalJump"
+            },
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 18,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            }
+        ]
+    }
+}

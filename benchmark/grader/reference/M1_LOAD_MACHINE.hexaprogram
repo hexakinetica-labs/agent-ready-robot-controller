@@ -1,0 +1,360 @@
+{
+    "formatVersion": 9,
+    "program": {
+        "name": "M1_LOAD",
+        "steps": [
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 0,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[1]=LOW",
+                "id": 1,
+                "io_port": 1,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[2]=LOW",
+                "id": 2,
+                "io_port": 2,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[3]=LOW",
+                "id": 3,
+                "io_port": 3,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[4]=LOW",
+                "id": 4,
+                "io_port": 4,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -700.0,
+                    "y": 450.0,
+                    "z": 700.0
+                },
+                "comment": "Point 6",
+                "id": 5,
+                "speed_ratio": 100.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -700.0,
+                    "y": 450.0,
+                    "z": 530.0
+                },
+                "comment": "Point 7",
+                "id": 6,
+                "speed_ratio": 10.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[1]=HIGH",
+                "id": 7,
+                "io_port": 1,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT DI[1]=HIGH, 1.0 s",
+                "condition": {
+                    "io_port": 1,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 0,
+                    "source": "DI",
+                    "trigger_on_state": true
+                },
+                "id": 8,
+                "timeout_flag_register": -1,
+                "tool_id": 0,
+                "type": "WaitDI",
+                "wait_duration_s": 1.0
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -700.0,
+                    "y": 450.0,
+                    "z": 700.0
+                },
+                "comment": "Point 10",
+                "id": 9,
+                "speed_ratio": 100.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 400.0,
+                    "z": 700.0
+                },
+                "comment": "Point 11",
+                "id": 10,
+                "speed_ratio": 100.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[2]=HIGH",
+                "id": 11,
+                "io_port": 2,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT DI[2]=HIGH, 5.0 s",
+                "condition": {
+                    "io_port": 2,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 0,
+                    "source": "DI",
+                    "trigger_on_state": true
+                },
+                "id": 12,
+                "timeout_flag_register": -1,
+                "tool_id": 0,
+                "type": "WaitDI",
+                "wait_duration_s": 5.0
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 0.0,
+                    "z": 700.0
+                },
+                "comment": "Point 14",
+                "id": 13,
+                "speed_ratio": 100.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -850.0,
+                    "y": 0.0,
+                    "z": 700.0
+                },
+                "comment": "Point 15",
+                "id": 14,
+                "speed_ratio": 50.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -850.0,
+                    "y": 0.0,
+                    "z": 550.0
+                },
+                "comment": "Point 16",
+                "id": 15,
+                "speed_ratio": 10.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[3]=HIGH",
+                "id": 16,
+                "io_port": 3,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT DI[4]=HIGH, 1.0 s",
+                "condition": {
+                    "io_port": 4,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 0,
+                    "source": "DI",
+                    "trigger_on_state": true
+                },
+                "id": 17,
+                "timeout_flag_register": -1,
+                "tool_id": 0,
+                "type": "WaitDI",
+                "wait_duration_s": 1.0
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[1]=LOW",
+                "id": 18,
+                "io_port": 1,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT",
+                "id": 19,
+                "tool_id": 0,
+                "type": "WaitTime",
+                "wait_duration_s": 0.3
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -850.0,
+                    "y": 0.0,
+                    "z": 700.0
+                },
+                "comment": "Point 21",
+                "id": 20,
+                "speed_ratio": 50.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 0.0,
+                    "z": 700.0
+                },
+                "comment": "Point 22",
+                "id": 21,
+                "speed_ratio": 100.0,
+                "tool_id": 3,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[2]=LOW",
+                "id": 22,
+                "io_port": 2,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT DI[3]=HIGH, 5.0 s",
+                "condition": {
+                    "io_port": 3,
+                    "op": "EQ",
+                    "operand": 0,
+                    "register_index": 0,
+                    "source": "DI",
+                    "trigger_on_state": true
+                },
+                "id": 23,
+                "timeout_flag_register": -1,
+                "tool_id": 0,
+                "type": "WaitDI",
+                "wait_duration_s": 5.0
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[4]=HIGH",
+                "id": 24,
+                "io_port": 4,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "WAIT",
+                "id": 25,
+                "tool_id": 0,
+                "type": "WaitTime",
+                "wait_duration_s": 0.6
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[4]=LOW",
+                "id": 26,
+                "io_port": 4,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 27,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            }
+        ]
+    }
+}

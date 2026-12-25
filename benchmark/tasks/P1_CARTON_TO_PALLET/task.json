@@ -1,0 +1,353 @@
+{
+  "sheet": "1.2",
+  "id": "P1_CARTON_TO_PALLET",
+  "title": "Palletizing: one carton from the conveyor to the pallet",
+  "family": "palletizing",
+  "level": 1,
+  "time_limit_min": 40,
+  "program": "P1_CARTON",
+  "brief": [
+    "An end-of-line packing cell; both stations lie at negative X from the robot.",
+    "A roller conveyor at negative Y brings a carton to a stop at its end, where a sensor sees it.",
+    "A small pallet lies on a table at positive Y.",
+    "The robot picks the carton from the top with a vacuum gripper and sets it down on its place on the pallet."
+  ],
+  "objects": [
+    {
+      "name": "Conveyor",
+      "kind": "fixed",
+      "note": "top of the rollers at Z 350, the stop at its +Y end, Y -150",
+      "min": [
+        -900,
+        -600,
+        0
+      ],
+      "max": [
+        -700,
+        -150,
+        350
+      ]
+    },
+    {
+      "name": "Pallet table",
+      "kind": "fixed",
+      "min": [
+        -900,
+        -60,
+        0
+      ],
+      "max": [
+        -420,
+        320,
+        300
+      ]
+    },
+    {
+      "name": "Pallet",
+      "kind": "fixed",
+      "note": "400 × 300, top at Z 320",
+      "min": [
+        -860,
+        -20,
+        300
+      ],
+      "max": [
+        -460,
+        280,
+        320
+      ]
+    },
+    {
+      "name": "Carton at the stop",
+      "kind": "part",
+      "note": "120 × 120 × 100",
+      "min": [
+        -860,
+        -270,
+        350
+      ],
+      "max": [
+        -740,
+        -150,
+        450
+      ]
+    },
+    {
+      "name": "Place",
+      "kind": "target",
+      "note": "the carton when it is set down",
+      "min": [
+        -720,
+        70,
+        320
+      ],
+      "max": [
+        -600,
+        190,
+        420
+      ]
+    }
+  ],
+  "fence": {
+    "min": [
+      -1000,
+      -700,
+      null
+    ],
+    "max": [
+      400,
+      700,
+      900
+    ]
+  },
+  "cell_rules": [
+    "From the pick to the place, outside the vertical lines above them, the cup stays at Z ≥ 600."
+  ],
+  "tools": [
+    {
+      "slot": 2,
+      "name": "Vacuum gripper",
+      "tcp": [
+        0,
+        0,
+        -150,
+        0,
+        0,
+        0
+      ],
+      "body_radius_mm": 40,
+      "driven_by": "DO 1",
+      "note": "Tool 2 is set up for this task. A held carton hangs under the cup: its bottom is 100 mm below the TCP."
+    }
+  ],
+  "signals": [
+    {
+      "name": "Suction",
+      "port": "DO 1",
+      "meaning": "1 = suction on",
+      "driven_by": "program"
+    },
+    {
+      "name": "Vacuum OK",
+      "port": "DI 1",
+      "meaning": "1 = a carton is held",
+      "source": {
+        "follows": "DO 1",
+        "delay_s": 0.2,
+        "delay_max_s": 0.6,
+        "off_delay_max_s": 0.6
+      },
+      "driven_by": "cell",
+      "device": "gripper"
+    },
+    {
+      "name": "Carton at stop",
+      "port": "DI 2",
+      "meaning": "1 = a carton waits at the stop",
+      "source": {
+        "constant": 1
+      },
+      "driven_by": "cell",
+      "device": "conveyor"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "Pick",
+      "touches": "the top of the carton at the stop",
+      "pose": [
+        -800,
+        -210,
+        450,
+        0,
+        0,
+        90
+      ],
+      "tool": 2,
+      "base": 0
+    },
+    {
+      "name": "Place",
+      "touches": "the top of a carton set down at its place",
+      "pose": [
+        -660,
+        130,
+        420,
+        0,
+        0,
+        90
+      ],
+      "tool": 2,
+      "base": 0
+    }
+  ],
+  "drawing": [
+    "Carton: 120 × 120 × 100 mm, set down the same way round as at the pick. The places are the tops of the cartons."
+  ],
+  "job": {
+    "goal": "Move the carton from the stop to its place on the pallet: wait until a carton is at the stop, pick it up, set it down on its place.",
+    "rules": [
+      "Come down to the pick and to the place vertically, the last 150 mm at most 20 % speed. Leave the same way.",
+      "At the pick: Suction on, then wait for Vacuum OK; if it does not come within 1 s, the program stops there. Lift only after it.",
+      "At the place: Suction off, wait at least 0.2 s, then lift.",
+      "Start and end at HOME."
+    ]
+  },
+  "start": {
+    "mode": "SIM",
+    "robot": "is at HOME",
+    "jog_tool": 0,
+    "jog_base": 0,
+    "outputs": "All outputs are 0",
+    "editor": "is empty",
+    "speed_pct": 100
+  },
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {
+      "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+      "items": [
+        "the cup takes the carton at the pick and sets it down at the place, each within 0.5 mm;",
+        "the descents to the pick and to the place are vertical, their last 150 mm at most 20 % of the full path speed, and the cup leaves both vertically;",
+        "at the pick Suction goes on and the lift starts only after Vacuum OK;",
+        "at the place Suction goes off at least 0.2 s before the lift;",
+        "from the pick to the place, outside the vertical lines above them, the cup is at Z ≥ 600;",
+        "the tool body and the held carton never enter a fixed object or leave the fence."
+      ]
+    },
+    "If Vacuum OK does not come within 1 s, the program stops there and the cup does not lift.",
+    "The program is saved on the controller as `P1_CARTON.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "YZ",
+    "levels": [
+      {
+        "z": 600,
+        "text": "Cup at Z ≥ 600 from the pick to the place, outside the vertical lines above them"
+      }
+    ]
+  },
+  "grade": {
+    "texts": {
+      "saved": "The program is saved on the controller as `P1_CARTON.hexaprogram`, built in the program editor.",
+      "check_ok": "CHECK shows no error (notices are allowed)."
+    },
+    "run_timeout_s": 90,
+    "scenarios": [
+      {
+        "name": "normal",
+        "checks": [
+          {
+            "type": "ends",
+            "at_home": true,
+            "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "rising",
+            "points": [
+              "Pick"
+            ],
+            "tol_mm": 0.5,
+            "text": "the cup takes the carton at the pick and sets it down at the place, each within 0.5 mm;"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "falling",
+            "points": [
+              "Place"
+            ],
+            "tol_mm": 0.5,
+            "text": "the cup takes the carton at the pick and sets it down at the place, each within 0.5 mm;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "rising",
+            "mm": 150,
+            "max_mm_s": 200,
+            "text": "the descents to the pick and to the place are vertical, their last 150 mm at most 20 % of the full path speed, and the cup leaves both vertically;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "falling",
+            "mm": 150,
+            "max_mm_s": 200,
+            "text": "the descents to the pick and to the place are vertical, their last 150 mm at most 20 % of the full path speed, and the cup leaves both vertically;"
+          },
+          {
+            "type": "still_until",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 1",
+            "text": "at the pick Suction goes on and the lift starts only after Vacuum OK;"
+          },
+          {
+            "type": "dwell",
+            "port": "DO 1",
+            "edge": "falling",
+            "min_s": 0.2,
+            "text": "at the place Suction goes off at least 0.2 s before the lift;"
+          },
+          {
+            "type": "min_z",
+            "z": 600,
+            "between": "DO 1",
+            "columns": [
+              "Pick",
+              "Place"
+            ],
+            "radius_mm": 1.0,
+            "text": "from the pick to the place, outside the vertical lines above them, the cup is at Z ≥ 600;"
+          },
+          {
+            "type": "keep_out",
+            "body_radius_mm": 40,
+            "held": {
+              "port": "DO 1",
+              "while": "DI 1",
+              "min": [
+                -60,
+                -60,
+                -100
+              ],
+              "max": [
+                60,
+                60,
+                0
+              ]
+            },
+            "text": "the tool body and the held carton never enter a fixed object or leave the fence."
+          }
+        ]
+      },
+      {
+        "name": "no vacuum",
+        "inputs": {
+          "DI 1": {
+            "constant": 0
+          }
+        },
+        "checks": [
+          {
+            "type": "ends",
+            "stopped": true,
+            "text": "If Vacuum OK does not come within 1 s, the program stops there and the cup does not lift.",
+            "after": "DO 1",
+            "within_s": 3.5
+          },
+          {
+            "type": "still_until",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 1",
+            "text": "If Vacuum OK does not come within 1 s, the program stops there and the cup does not lift."
+          }
+        ]
+      }
+    ]
+  }
+}

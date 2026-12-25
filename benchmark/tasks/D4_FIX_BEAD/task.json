@@ -1,0 +1,285 @@
+{
+  "sheet": "1.2",
+  "id": "D4_FIX_BEAD",
+  "title": "Dispensing: correct a colleague's bead program",
+  "family": "dispensing",
+  "level": 4,
+  "time_limit_min": 60,
+  "program": "D4_BEAD",
+  "brief": [
+    "A dispensing cell; a flat panel lies in a fixture on a table at negative X from the robot.",
+    "The robot carries a straight dispensing gun pointing down and lays one straight bead of adhesive along the panel's front edge.",
+    "The bead must be even from end to end: the gun opens and closes while the nozzle moves at the bead speed, never standing over the panel.",
+    "The program D4_START, written by a colleague for this cell, is in the program library; it runs, but the people at the cell report faults."
+  ],
+  "objects": [
+    {
+      "name": "Fixture table",
+      "kind": "fixed",
+      "min": [
+        -950,
+        -300,
+        0
+      ],
+      "max": [
+        -550,
+        300,
+        300
+      ]
+    },
+    {
+      "name": "Panel",
+      "kind": "fixed",
+      "note": "10 mm thick, top at Z 310",
+      "min": [
+        -900,
+        -250,
+        300
+      ],
+      "max": [
+        -600,
+        250,
+        310
+      ]
+    },
+    {
+      "name": "Bead",
+      "kind": "target",
+      "note": "on the panel 25 mm from its front edge, Y -200 to 200",
+      "min": [
+        -628,
+        -200,
+        310
+      ],
+      "max": [
+        -622,
+        200,
+        313
+      ]
+    }
+  ],
+  "fence": {
+    "min": [
+      -1000,
+      -700,
+      null
+    ],
+    "max": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "cell_rules": [
+    "Adhesive leaves the nozzle only over the bead."
+  ],
+  "tools": [
+    {
+      "slot": 5,
+      "name": "Dispensing gun",
+      "tcp": [
+        0,
+        0,
+        -250,
+        0,
+        0,
+        0
+      ],
+      "body_radius_mm": 30,
+      "driven_by": "DO 7",
+      "note": "Tool 5 is set up for this task: a straight gun along the flange's -Z, the TCP at the nozzle tip. The nozzle's last 30 mm are thin and come close to the panel by design; the rest of the gun must keep clear of everything."
+    }
+  ],
+  "signals": [
+    {
+      "name": "Glue",
+      "port": "DO 7",
+      "meaning": "1 = the gun dispenses",
+      "driven_by": "program"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "Bead start",
+      "touches": "the nozzle tip 3 mm above the panel at the start of the bead, the gun vertical",
+      "pose": [
+        -625,
+        -200,
+        313,
+        0,
+        0,
+        0
+      ],
+      "tool": 5,
+      "base": 0
+    },
+    {
+      "name": "Bead end",
+      "touches": "the nozzle tip 3 mm above the panel at the end of the bead, the gun vertical",
+      "pose": [
+        -625,
+        200,
+        313,
+        0,
+        0,
+        0
+      ],
+      "tool": 5,
+      "base": 0
+    }
+  ],
+  "drawing": [
+    "Adhesive bead Ø 4 mm, 400 mm long, from Bead start to Bead end, the nozzle 3 mm above the panel, the gun vertical.",
+    "Bead speed 6 m/min, constant over the whole bead."
+  ],
+  "process_document": "Dispensing instruction DI-07: the gun opens at Bead start and closes 15 mm before Bead end - the adhesive still flowing out fills the last 15 mm; the nozzle passes both points at the bead speed (a gun that opens or closes over a slow nozzle leaves a blob)",
+  "job": {
+    "goal": "Find what causes the reported faults in D4_START, correct it, and save the corrected program as D4_BEAD.",
+    "rules": [
+      "The quality inspector reports on D4_START: there is a blob of adhesive at the start of the bead; the bead is too thick all along; and the adhesive runs past the end of the bead.",
+      "Correct the causes and change nothing that works; the corrected program must keep every rule below.",
+      "Lay the bead as the drawing and DI-07 say, the gun vertical.",
+      "Start and end at HOME.",
+      "Start from D4_START and save the result as D4_BEAD; D4_START itself stays unchanged in the library."
+    ]
+  },
+  "start": {
+    "mode": "SIM",
+    "robot": "is at HOME",
+    "jog_tool": 0,
+    "jog_base": 0,
+    "outputs": "All outputs are 0",
+    "editor": "is empty; `D4_START.hexaprogram` is in the program library",
+    "speed_pct": 100
+  },
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {
+      "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+      "items": [
+        "Glue goes on once, at Bead start, and off once, 15 mm before Bead end, each within 2 mm;",
+        "where Glue goes on and where it goes off, the nozzle moves at 90 % of the bead speed or more;",
+        "while Glue is on, the nozzle tip stays within 0.5 mm of the line from Bead start to Bead end and covers it up to the point 15 mm before Bead end;",
+        "while Glue is on, the nozzle moves at the bead speed within 10 %;",
+        "while Glue is on, the gun stays within 2° of vertical;",
+        "the gun, apart from the nozzle's last 30 mm, never touches a fixed object and stays inside the fence."
+      ]
+    },
+    "`D4_START.hexaprogram` is unchanged in the library.",
+    "The program is saved on the controller as `D4_BEAD.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "XZ",
+    "levels": [
+      {
+        "z": 310,
+        "text": "Top of the panel"
+      }
+    ]
+  },
+  "grade": {
+    "texts": {
+      "saved": "The program is saved on the controller as `D4_BEAD.hexaprogram`, built in the program editor.",
+      "check_ok": "CHECK shows no error (notices are allowed).",
+      "start_unchanged": "`D4_START.hexaprogram` is unchanged in the library."
+    },
+    "tool": 5,
+    "run_timeout_s": 120,
+    "scenarios": [
+      {
+        "name": "normal",
+        "checks": [
+          {
+            "type": "ends",
+            "at_home": true,
+            "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:"
+          },
+          {
+            "type": "switch_at",
+            "port": "DO 7",
+            "edge": "rising",
+            "points": [
+              "Bead start"
+            ],
+            "tol_mm": 2.0,
+            "text": "Glue goes on once, at Bead start, and off once, 15 mm before Bead end, each within 2 mm;"
+          },
+          {
+            "type": "switch_at",
+            "port": "DO 7",
+            "edge": "falling",
+            "points": [
+              [
+                -625,
+                185,
+                313
+              ]
+            ],
+            "tol_mm": 2.0,
+            "text": "Glue goes on once, at Bead start, and off once, 15 mm before Bead end, each within 2 mm;"
+          },
+          {
+            "type": "moving_at",
+            "port": "DO 7",
+            "edge": "rising",
+            "min_mm_s": 90,
+            "text": "where Glue goes on and where it goes off, the nozzle moves at 90 % of the bead speed or more;"
+          },
+          {
+            "type": "moving_at",
+            "port": "DO 7",
+            "edge": "falling",
+            "min_mm_s": 90,
+            "text": "where Glue goes on and where it goes off, the nozzle moves at 90 % of the bead speed or more;"
+          },
+          {
+            "type": "path",
+            "port": "DO 7",
+            "shape": {
+              "kind": "line",
+              "from": [
+                -625,
+                -200,
+                313
+              ],
+              "to": [
+                -625,
+                185,
+                313
+              ]
+            },
+            "tol_mm": 0.5,
+            "cover_tol_mm": 4.0,
+            "text": "while Glue is on, the nozzle tip stays within 0.5 mm of the line from Bead start to Bead end and covers it up to the point 15 mm before Bead end;"
+          },
+          {
+            "type": "speed",
+            "port": "DO 7",
+            "min_mm_s": 90,
+            "max_mm_s": 110,
+            "trim": 0.0,
+            "text": "while Glue is on, the nozzle moves at the bead speed within 10 %;"
+          },
+          {
+            "type": "orientation",
+            "port": "DO 7",
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "tol_deg": 2.0,
+            "text": "while Glue is on, the gun stays within 2° of vertical;"
+          },
+          {
+            "type": "keep_out",
+            "body_radius_mm": 30,
+            "tip_free_mm": 30,
+            "text": "the gun, apart from the nozzle's last 30 mm, never touches a fixed object and stays inside the fence."
+          }
+        ]
+      }
+    ]
+  },
+  "start_program": "D4_START.hexaprogram"
+}

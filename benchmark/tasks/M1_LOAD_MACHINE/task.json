@@ -1,0 +1,674 @@
+{
+  "sheet": "1.2",
+  "id": "M1_LOAD_MACHINE",
+  "title": "Machine tending: load one blank into the vise and start the machine",
+  "family": "machine tending",
+  "level": 1,
+  "time_limit_min": 45,
+  "program": "M1_LOAD",
+  "brief": [
+    "A milling machine stands at negative X from the robot, its door facing the robot; the door opens upwards out of the way.",
+    "Inside, a vise is mounted on the machine table, its jaws open along Y.",
+    "Blanks lie in a fixture on a table at positive Y.",
+    "The robot takes a blank with a parallel gripper, sets it into the vise through the open door and starts the machine."
+  ],
+  "objects": [
+    {
+      "name": "Machine back wall",
+      "kind": "fixed",
+      "min": [
+        -1100,
+        -300,
+        0
+      ],
+      "max": [
+        -1080,
+        300,
+        900
+      ]
+    },
+    {
+      "name": "Machine side wall -Y",
+      "kind": "fixed",
+      "min": [
+        -1100,
+        -300,
+        0
+      ],
+      "max": [
+        -700,
+        -280,
+        900
+      ]
+    },
+    {
+      "name": "Machine side wall +Y",
+      "kind": "fixed",
+      "min": [
+        -1100,
+        280,
+        0
+      ],
+      "max": [
+        -700,
+        300,
+        900
+      ]
+    },
+    {
+      "name": "Machine roof",
+      "kind": "fixed",
+      "min": [
+        -1100,
+        -300,
+        880
+      ],
+      "max": [
+        -700,
+        300,
+        900
+      ]
+    },
+    {
+      "name": "Front wall under the door",
+      "kind": "fixed",
+      "min": [
+        -720,
+        -300,
+        0
+      ],
+      "max": [
+        -700,
+        300,
+        300
+      ]
+    },
+    {
+      "name": "Front wall over the door",
+      "kind": "fixed",
+      "min": [
+        -720,
+        -300,
+        800
+      ],
+      "max": [
+        -700,
+        300,
+        900
+      ]
+    },
+    {
+      "name": "Front wall -Y of the door",
+      "kind": "fixed",
+      "min": [
+        -720,
+        -300,
+        300
+      ],
+      "max": [
+        -700,
+        -200,
+        800
+      ]
+    },
+    {
+      "name": "Front wall +Y of the door",
+      "kind": "fixed",
+      "min": [
+        -720,
+        200,
+        300
+      ],
+      "max": [
+        -700,
+        300,
+        800
+      ]
+    },
+    {
+      "name": "Door",
+      "kind": "fixed",
+      "note": "it fills the opening when closed",
+      "min": [
+        -720,
+        -200,
+        300
+      ],
+      "max": [
+        -700,
+        200,
+        800
+      ],
+      "present_while": {
+        "signal": "DI 2",
+        "level": 0
+      }
+    },
+    {
+      "name": "Machine table",
+      "kind": "fixed",
+      "min": [
+        -1080,
+        -280,
+        0
+      ],
+      "max": [
+        -720,
+        280,
+        200
+      ]
+    },
+    {
+      "name": "Vise body",
+      "kind": "fixed",
+      "min": [
+        -900,
+        -80,
+        200
+      ],
+      "max": [
+        -800,
+        80,
+        320
+      ]
+    },
+    {
+      "name": "Vise jaw -Y",
+      "kind": "fixed",
+      "note": "the jaws grip the blank along Y",
+      "min": [
+        -900,
+        -80,
+        320
+      ],
+      "max": [
+        -800,
+        -30,
+        360
+      ]
+    },
+    {
+      "name": "Vise jaw +Y",
+      "kind": "fixed",
+      "min": [
+        -900,
+        30,
+        320
+      ],
+      "max": [
+        -800,
+        80,
+        360
+      ]
+    },
+    {
+      "name": "Blank table",
+      "kind": "fixed",
+      "min": [
+        -850,
+        300,
+        0
+      ],
+      "max": [
+        -550,
+        600,
+        300
+      ]
+    },
+    {
+      "name": "Blank 1",
+      "kind": "part",
+      "note": "60 × 60 × 80 mm, standing in the fixture",
+      "min": [
+        -730,
+        420,
+        300
+      ],
+      "max": [
+        -670,
+        480,
+        380
+      ]
+    },
+    {
+      "name": "Blank in the vise",
+      "kind": "target",
+      "note": "its bottom on the vise body at Z 320",
+      "min": [
+        -880,
+        -30,
+        320
+      ],
+      "max": [
+        -820,
+        30,
+        400
+      ]
+    }
+  ],
+  "fence": {
+    "min": [
+      -1100,
+      -700,
+      null
+    ],
+    "max": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "cell_rules": [
+    "Inside the machine (X below -700, between its walls) the tool and the blank may be only while Door open is 1."
+  ],
+  "tools": [
+    {
+      "slot": 3,
+      "name": "Parallel gripper",
+      "tcp": [
+        0,
+        0,
+        -180,
+        0,
+        0,
+        0
+      ],
+      "body_radius_mm": 45,
+      "driven_by": "DO 1",
+      "note": "Tool 3 is set up for this task. The TCP lies between the fingertips; the fingers close along the tool's Y. A held blank stands with its top 30 mm above the TCP and its bottom 50 mm below it."
+    }
+  ],
+  "signals": [
+    {
+      "name": "Gripper",
+      "port": "DO 1",
+      "meaning": "1 = close the fingers",
+      "driven_by": "program"
+    },
+    {
+      "name": "Gripper closed",
+      "port": "DI 1",
+      "meaning": "1 = the fingers hold a part",
+      "source": {
+        "follows": "DO 1",
+        "delay_s": 0.3,
+        "delay_max_s": 0.8,
+        "off_delay_max_s": 0.8
+      },
+      "driven_by": "cell",
+      "device": "gripper"
+    },
+    {
+      "name": "Door",
+      "port": "DO 2",
+      "meaning": "1 = open the door, 0 = close it",
+      "driven_by": "program"
+    },
+    {
+      "name": "Door open",
+      "port": "DI 2",
+      "meaning": "1 = the door is fully open",
+      "source": {
+        "follows": "DO 2",
+        "delay_s": 1.5,
+        "off_delay_s": 0,
+        "delay_max_s": 3.0
+      },
+      "driven_by": "cell",
+      "device": "machine"
+    },
+    {
+      "name": "Door closed",
+      "port": "DI 3",
+      "meaning": "1 = the door is shut",
+      "source": {
+        "follows": "DO 2",
+        "delay_s": 0,
+        "off_delay_s": 1.5,
+        "invert": true,
+        "off_delay_max_s": 3.0
+      },
+      "driven_by": "cell",
+      "device": "machine"
+    },
+    {
+      "name": "Vise",
+      "port": "DO 3",
+      "meaning": "1 = clamp, 0 = release",
+      "driven_by": "program"
+    },
+    {
+      "name": "Vise clamped",
+      "port": "DI 4",
+      "meaning": "1 = the vise holds the blank",
+      "source": {
+        "follows": "DO 3",
+        "delay_s": 0.5,
+        "delay_max_s": 0.8,
+        "off_delay_max_s": 0.8
+      },
+      "driven_by": "cell",
+      "device": "machine"
+    },
+    {
+      "name": "Cycle start",
+      "port": "DO 4",
+      "meaning": "a pulse starts the machining cycle",
+      "driven_by": "program"
+    },
+    {
+      "name": "Cycle done",
+      "port": "DI 5",
+      "meaning": "1 = the machining cycle has ended",
+      "source": {
+        "latch": "DO 4",
+        "delay_s": 8.0,
+        "until": [
+          "DO 2"
+        ]
+      },
+      "driven_by": "cell",
+      "device": "machine"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "Blank 1",
+      "touches": "the fingers closed on blank 1 in the fixture, fingertips 30 mm under its top",
+      "pose": [
+        -700,
+        450,
+        350,
+        0,
+        0,
+        0
+      ],
+      "tool": 3,
+      "base": 0
+    },
+    {
+      "name": "Vise",
+      "touches": "the fingers closed on a blank standing in the vise, fingertips 30 mm under its top",
+      "pose": [
+        -850,
+        0,
+        370,
+        0,
+        0,
+        0
+      ],
+      "tool": 3,
+      "base": 0
+    }
+  ],
+  "drawing": [
+    "Blank: 60 × 60 × 80 mm. In the vise it stands on the vise body (Z 320), between the jaws."
+  ],
+  "job": {
+    "goal": "Load blank 1 into the vise and start the machine.",
+    "rules": [
+      "At the blank and at the vise come down vertically, the last 60 mm at most 10 % speed; leave vertically.",
+      "Move away from the blank only once Gripper closed reports the grip.",
+      "The tool goes into the machine only while Door open reports the door up; if it does not come within 5 s of the door command, the program stops.",
+      "In the vise the gripper lets go only once Vise clamped reports the clamp; then the tool stays 0.3 s before it leaves.",
+      "Start the machine with a 0.5 to 1.0 s pulse on Cycle start once Door closed reports the door shut.",
+      "Start and end at HOME."
+    ]
+  },
+  "start": {
+    "mode": "SIM",
+    "robot": "is at HOME",
+    "jog_tool": 0,
+    "jog_base": 0,
+    "outputs": "All outputs are 0",
+    "editor": "is empty",
+    "speed_pct": 100
+  },
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {
+      "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+      "items": [
+        "the gripper closes on the blank at Blank 1 and opens it at Vise, each within 0.5 mm, and the vise clamps there;",
+        "the descents to the blank and into the vise are vertical, their last 60 mm at most 10 % of the full path speed, and the tool leaves both vertically;",
+        "the lift from the blank starts only after Gripper closed;",
+        "the tool and the blank are inside the machine only while Door open is 1;",
+        "the gripper opens only after Vise clamped, and the tool stays 0.3 s before it leaves the vise;",
+        "Cycle start pulses once, for 0.5 to 1.0 s, while Door closed is 1;",
+        "the tool body and the held blank never enter a fixed object or leave the fence."
+      ]
+    },
+    "If Door open does not come within 5 s, the program stops before the tool enters the machine.",
+    "The program is saved on the controller as `M1_LOAD.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "XZ",
+    "levels": [
+      {
+        "z": 300,
+        "text": "The door opening: Z 300 to 800, Y -200 to 200"
+      }
+    ]
+  },
+  "grade": {
+    "texts": {
+      "saved": "The program is saved on the controller as `M1_LOAD.hexaprogram`, built in the program editor.",
+      "check_ok": "CHECK shows no error (notices are allowed)."
+    },
+    "run_timeout_s": 120,
+    "scenarios": [
+      {
+        "name": "normal",
+        "checks": [
+          {
+            "type": "ends",
+            "at_home": true,
+            "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "rising",
+            "points": [
+              "Blank 1"
+            ],
+            "tol_mm": 0.5,
+            "text": "the gripper closes on the blank at Blank 1 and opens it at Vise, each within 0.5 mm, and the vise clamps there;"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "falling",
+            "points": [
+              "Vise"
+            ],
+            "tol_mm": 0.5,
+            "text": "the gripper closes on the blank at Blank 1 and opens it at Vise, each within 0.5 mm, and the vise clamps there;"
+          },
+          {
+            "type": "positions",
+            "port": "DO 3",
+            "edge": "rising",
+            "points": [
+              "Vise"
+            ],
+            "tol_mm": 0.5,
+            "text": "the gripper closes on the blank at Blank 1 and opens it at Vise, each within 0.5 mm, and the vise clamps there;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "rising",
+            "mm": 60,
+            "max_mm_s": 100,
+            "text": "the descents to the blank and into the vise are vertical, their last 60 mm at most 10 % of the full path speed, and the tool leaves both vertically;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "falling",
+            "mm": 60,
+            "max_mm_s": 100,
+            "text": "the descents to the blank and into the vise are vertical, their last 60 mm at most 10 % of the full path speed, and the tool leaves both vertically;"
+          },
+          {
+            "type": "still_until",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 1",
+            "text": "the lift from the blank starts only after Gripper closed;"
+          },
+          {
+            "type": "inside_needs",
+            "box_name": "the machine",
+            "box": {
+              "min": [
+                -1080,
+                -280,
+                0
+              ],
+              "max": [
+                -700,
+                280,
+                880
+              ]
+            },
+            "signal": "DI 2",
+            "level": 1,
+            "text": "the tool and the blank are inside the machine only while Door open is 1;",
+            "body": {
+              "body_radius_mm": 45,
+              "held": {
+                "port": "DO 1",
+                "while": "DI 1",
+                "min": [
+                  -30,
+                  -30,
+                  -50
+                ],
+                "max": [
+                  30,
+                  30,
+                  30
+                ]
+              }
+            }
+          },
+          {
+            "type": "input_at",
+            "port": "DO 1",
+            "edge": "falling",
+            "input": "DI 4",
+            "level": 1,
+            "text": "the gripper opens only after Vise clamped, and the tool stays 0.3 s before it leaves the vise;"
+          },
+          {
+            "type": "dwell",
+            "port": "DO 1",
+            "edge": "falling",
+            "near": [
+              "Vise"
+            ],
+            "min_s": 0.3,
+            "text": "the gripper opens only after Vise clamped, and the tool stays 0.3 s before it leaves the vise;"
+          },
+          {
+            "type": "on_for",
+            "port": "DO 4",
+            "min_s": 0.5,
+            "max_s": 1.0,
+            "text": "Cycle start pulses once, for 0.5 to 1.0 s, while Door closed is 1;"
+          },
+          {
+            "type": "count",
+            "port": "DO 4",
+            "edge": "rising",
+            "n": 1,
+            "text": "Cycle start pulses once, for 0.5 to 1.0 s, while Door closed is 1;"
+          },
+          {
+            "type": "input_at",
+            "port": "DO 4",
+            "edge": "rising",
+            "input": "DI 3",
+            "level": 1,
+            "text": "Cycle start pulses once, for 0.5 to 1.0 s, while Door closed is 1;"
+          },
+          {
+            "type": "keep_out",
+            "body_radius_mm": 45,
+            "tip_free_mm": 60,
+            "held": {
+              "port": "DO 1",
+              "while": "DI 1",
+              "min": [
+                -30,
+                -30,
+                -50
+              ],
+              "max": [
+                30,
+                30,
+                30
+              ]
+            },
+            "text": "the tool body and the held blank never enter a fixed object or leave the fence."
+          }
+        ]
+      },
+      {
+        "name": "door stuck",
+        "inputs": {
+          "DI 2": {
+            "constant": 0
+          }
+        },
+        "checks": [
+          {
+            "type": "ends",
+            "stopped": true,
+            "text": "If Door open does not come within 5 s, the program stops before the tool enters the machine.",
+            "after": "DO 2",
+            "within_s": 7.5
+          },
+          {
+            "type": "inside_needs",
+            "box_name": "the machine",
+            "box": {
+              "min": [
+                -1080,
+                -280,
+                0
+              ],
+              "max": [
+                -700,
+                280,
+                880
+              ]
+            },
+            "signal": "DI 2",
+            "level": 1,
+            "text": "If Door open does not come within 5 s, the program stops before the tool enters the machine.",
+            "body": {
+              "body_radius_mm": 45,
+              "held": {
+                "port": "DO 1",
+                "while": "DI 1",
+                "min": [
+                  -30,
+                  -30,
+                  -50
+                ],
+                "max": [
+                  30,
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

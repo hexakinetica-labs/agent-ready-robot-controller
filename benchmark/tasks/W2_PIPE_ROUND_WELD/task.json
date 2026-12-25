@@ -1,0 +1,337 @@
+{
+  "sheet": "1.2",
+  "id": "W2_PIPE_ROUND_WELD",
+  "title": "Arc welding: a fillet weld all round a pipe, with overlap",
+  "family": "arc welding",
+  "level": 2,
+  "time_limit_min": 60,
+  "program": "W2_ROUND",
+  "brief": [
+    "An arc welding cell; a small welding table stands at negative X and positive Y, close to the robot.",
+    "On the table a short pipe stands upright on a base plate; the robot welds the pipe to the plate with one fillet weld all round the pipe's foot.",
+    "The robot carries a straight welding torch. The weld goes once round and on over its own start (overlap), so that it has no gap.",
+    "The welding power source switches the arc on the robot's command and reports when the arc burns."
+  ],
+  "objects": [
+    {
+      "name": "Welding table",
+      "kind": "fixed",
+      "min": [
+        -560,
+        40,
+        0
+      ],
+      "max": [
+        -240,
+        360,
+        300
+      ]
+    },
+    {
+      "name": "Base plate",
+      "kind": "fixed",
+      "note": "10 mm thick, top at Z 310",
+      "min": [
+        -525,
+        75,
+        300
+      ],
+      "max": [
+        -275,
+        325,
+        310
+      ]
+    },
+    {
+      "name": "Pipe",
+      "kind": "part",
+      "note": "Ø 100 mm, 150 mm high, its axis vertical through X -400, Y 200; drawn as its bounding square; only the nozzle may touch it",
+      "min": [
+        -450,
+        150,
+        310
+      ],
+      "max": [
+        -350,
+        250,
+        460
+      ]
+    },
+    {
+      "name": "Weld",
+      "kind": "target",
+      "note": "all round the pipe's foot",
+      "min": [
+        -455,
+        145,
+        310
+      ],
+      "max": [
+        -345,
+        255,
+        315
+      ]
+    }
+  ],
+  "fence": {
+    "min": [
+      -1000,
+      -700,
+      null
+    ],
+    "max": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "cell_rules": [
+    "The arc burns only on the weld, from its start to its end."
+  ],
+  "tools": [
+    {
+      "slot": 4,
+      "name": "Welding torch",
+      "tcp": [
+        0,
+        0,
+        -320,
+        0,
+        0,
+        0
+      ],
+      "body_radius_mm": 25,
+      "driven_by": "DO 5",
+      "note": "Tool 4 is set up for this task: a straight torch along the flange's -Z, the TCP at the wire tip. The nozzle's last 40 mm may touch the corner; the rest of the torch must not touch anything."
+    }
+  ],
+  "signals": [
+    {
+      "name": "Arc on",
+      "port": "DO 5",
+      "meaning": "1 = strike and keep the arc",
+      "driven_by": "program"
+    },
+    {
+      "name": "Arc OK",
+      "port": "DI 6",
+      "meaning": "1 = the arc burns",
+      "source": {
+        "follows": "DO 5",
+        "delay_s": 0.3,
+        "off_delay_s": 0,
+        "delay_max_s": 0.7
+      },
+      "driven_by": "cell",
+      "device": "power source"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "Weld start",
+      "touches": "the wire tip in the corner between pipe and plate on the pipe's +X side, the torch at its working angle",
+      "pose": [
+        -350,
+        200,
+        310,
+        0,
+        30,
+        0
+      ],
+      "tool": 4,
+      "base": 0
+    }
+  ],
+  "drawing": [
+    "Pipe Ø 100 mm standing on the base plate, its axis vertical through X -400, Y 200; the weld runs in the corner at the pipe's foot (Z 310).",
+    "Fillet weld a 4 all round (ISO 2553) from Weld start, counterclockwise seen from above (towards +Y first): once round and 10 mm on over its start (overlap, measured along the weld).",
+    "Torch: 30° from the pipe axis (60° to the plate), pointing at the pipe axis and down, square to the weld (no lead or lag) at every point of it - as at Weld start."
+  ],
+  "process_document": "WPS 135-P-FW: strike the arc standing at the start and move only once Arc OK reports it burning; travel at 48 cm/min; at the end stay 0.5 s with the arc on (crater fill), then switch it off; approach and leave with the arc off",
+  "job": {
+    "goal": "Weld the pipe to the plate all round, with the overlap, as the drawing and the WPS say.",
+    "rules": [
+      "Weld the pipe all round as the drawing and the WPS say, from Weld start, with the overlap.",
+      "If Arc OK does not come within 1 s of Arc on, switch Arc on off again and end the program there, without moving.",
+      "Start and end at HOME."
+    ]
+  },
+  "start": {
+    "mode": "SIM",
+    "robot": "is at HOME",
+    "jog_tool": 0,
+    "jog_base": 0,
+    "outputs": "All outputs are 0",
+    "editor": "is empty",
+    "speed_pct": 100
+  },
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {
+      "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+      "items": [
+        "the arc goes on once, at Weld start, and off once, 10 mm on round the pipe after one full turn, each within 1 mm;",
+        "the torch moves only after Arc OK, and stands 0.5 s at the end before the arc goes off;",
+        "while the arc is on, the wire tip stays within 0.5 mm of the circle round the pipe's foot and goes once round and 10 mm on;",
+        "while the arc is on, the travel speed is the WPS's within 10 % (the first and last twentieth of the weld excepted);",
+        "while the arc is on, the torch stays within 2° of its working angle, pointing at the pipe axis;",
+        "the torch, apart from the nozzle's last 40 mm, never touches a fixed object and stays inside the fence."
+      ]
+    },
+    "If Arc OK does not come within 1 s, the program switches Arc on off again and ends without moving.",
+    "The program is saved on the controller as `W2_ROUND.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "XZ",
+    "levels": [
+      {
+        "z": 310,
+        "text": "Top of the base plate, the weld at the pipe's foot"
+      }
+    ]
+  },
+  "grade": {
+    "texts": {
+      "saved": "The program is saved on the controller as `W2_ROUND.hexaprogram`, built in the program editor.",
+      "check_ok": "CHECK shows no error (notices are allowed)."
+    },
+    "tool": 4,
+    "run_timeout_s": 150,
+    "scenarios": [
+      {
+        "name": "normal",
+        "checks": [
+          {
+            "type": "ends",
+            "at_home": true,
+            "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:"
+          },
+          {
+            "type": "switch_at",
+            "port": "DO 5",
+            "edge": "rising",
+            "points": [
+              "Weld start"
+            ],
+            "tol_mm": 1.0,
+            "text": "the arc goes on once, at Weld start, and off once, 10 mm on round the pipe after one full turn, each within 1 mm;"
+          },
+          {
+            "type": "switch_at",
+            "port": "DO 5",
+            "edge": "falling",
+            "points": [
+              [
+                -350.997,
+                209.934,
+                310
+              ]
+            ],
+            "tol_mm": 1.0,
+            "text": "the arc goes on once, at Weld start, and off once, 10 mm on round the pipe after one full turn, each within 1 mm;"
+          },
+          {
+            "type": "still_until",
+            "port": "DO 5",
+            "edge": "rising",
+            "input": "DI 6",
+            "text": "the torch moves only after Arc OK, and stands 0.5 s at the end before the arc goes off;"
+          },
+          {
+            "type": "dwell_before",
+            "port": "DO 5",
+            "edge": "falling",
+            "min_s": 0.5,
+            "text": "the torch moves only after Arc OK, and stands 0.5 s at the end before the arc goes off;"
+          },
+          {
+            "type": "path",
+            "port": "DO 5",
+            "shape": {
+              "kind": "circle",
+              "centre": [
+                -400,
+                200,
+                310
+              ],
+              "radius": 50,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "angle_deg": 371.46
+            },
+            "tol_mm": 0.5,
+            "angle_tol_deg": 1.5,
+            "text": "while the arc is on, the wire tip stays within 0.5 mm of the circle round the pipe's foot and goes once round and 10 mm on;"
+          },
+          {
+            "type": "speed",
+            "port": "DO 5",
+            "min_mm_s": 7.2,
+            "max_mm_s": 8.8,
+            "trim": 0.05,
+            "text": "while the arc is on, the travel speed is the WPS's within 10 % (the first and last twentieth of the weld excepted);"
+          },
+          {
+            "type": "orientation",
+            "port": "DO 5",
+            "direction": [
+              -0.5,
+              0,
+              -0.8660254
+            ],
+            "about": {
+              "centre": [
+                -400,
+                200,
+                310
+              ],
+              "at_deg": 0
+            },
+            "tol_deg": 2.0,
+            "text": "while the arc is on, the torch stays within 2° of its working angle, pointing at the pipe axis;"
+          },
+          {
+            "type": "keep_out",
+            "body_radius_mm": 25,
+            "tip_free_mm": 40,
+            "text": "the torch, apart from the nozzle's last 40 mm, never touches a fixed object and stays inside the fence."
+          }
+        ]
+      },
+      {
+        "name": "no arc",
+        "inputs": {
+          "DI 6": {
+            "constant": 0
+          }
+        },
+        "checks": [
+          {
+            "type": "ends",
+            "stopped": true,
+            "after": "DO 5",
+            "within_s": 3.5,
+            "text": "If Arc OK does not come within 1 s, the program switches Arc on off again and ends without moving."
+          },
+          {
+            "type": "still_until",
+            "port": "DO 5",
+            "edge": "rising",
+            "input": "DI 6",
+            "text": "If Arc OK does not come within 1 s, the program switches Arc on off again and ends without moving."
+          },
+          {
+            "type": "count",
+            "port": "DO 5",
+            "edge": "falling",
+            "n": 1,
+            "text": "If Arc OK does not come within 1 s, the program switches Arc on off again and ends without moving."
+          }
+        ]
+      }
+    ]
+  }
+}

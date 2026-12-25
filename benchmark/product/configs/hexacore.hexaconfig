@@ -1,0 +1,308 @@
+{
+    "activeBaseId": 0,
+    "activeToolId": 0,
+    "definition": {
+        "axisLimits": [
+            [
+                -180.0,
+                180.0
+            ],
+            [
+                -100.0,
+                100.0
+            ],
+            [
+                -75.0,
+                245.0
+            ],
+            [
+                -180.0,
+                180.0
+            ],
+            [
+                -115.0,
+                155.0
+            ],
+            [
+                -698.518240099203176,
+                720.0
+            ]
+        ]
+    },
+    "formatVersion": 3,
+    "frames": {
+        "bases": [
+            {
+                "id": 0,
+                "modelPath": "",
+                "name": "World",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 1,
+                "modelPath": "",
+                "name": "Empty Base 1",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 2,
+                "modelPath": "",
+                "name": "Empty Base 2",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 3,
+                "modelPath": "",
+                "name": "Empty Base 3",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 4,
+                "modelPath": "",
+                "name": "Empty Base 4",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 5,
+                "modelPath": "",
+                "name": "Empty Base 5",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 6,
+                "modelPath": "",
+                "name": "Empty Base 6",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 7,
+                "modelPath": "",
+                "name": "Empty Base 7",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 8,
+                "modelPath": "",
+                "name": "Empty Base 8",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 9,
+                "modelPath": "",
+                "name": "Empty Base 9",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            }
+        ],
+        "tools": [
+            {
+                "id": 0,
+                "modelPath": "",
+                "name": "Flange",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 1,
+                "modelPath": "",
+                "name": "Default Gripper",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -150.0
+                }
+            },
+            {
+                "id": 2,
+                "modelPath": "",
+                "name": "Empty Tool 2",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 3,
+                "modelPath": "",
+                "name": "Empty Tool 3",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 4,
+                "modelPath": "",
+                "name": "Empty Tool 4",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 5,
+                "modelPath": "",
+                "name": "Empty Tool 5",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 6,
+                "modelPath": "",
+                "name": "Empty Tool 6",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 7,
+                "modelPath": "",
+                "name": "Empty Tool 7",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 8,
+                "modelPath": "",
+                "name": "Empty Tool 8",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            {
+                "id": 9,
+                "modelPath": "",
+                "name": "DEMO TOOL",
+                "offset": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -6.638757099608483e-09,
+                    "y": -2.0212354741033778e-06,
+                    "z": -150.00000964084347
+                }
+            }
+        ]
+    },
+    "ipAddress": "127.0.0.1",
+    "modelRootRxDeg": 0.0,
+    "modelRootRyDeg": 0.0,
+    "modelRootRzDeg": 0.0,
+    "modelRootX": 0.0,
+    "modelRootY": 0.0,
+    "modelRootZ": 0.0,
+    "realtimeBackend": "sim",
+    "urdfPath": "../HexaMotion-SDK/robots/HexaArmMedium_Light_GLB/urdf/HexaArmMedium_Light.SLDASM.urdf"
+}

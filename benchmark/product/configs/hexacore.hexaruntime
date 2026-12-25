@@ -1,0 +1,21 @@
+{
+    "formatVersion": 3,
+    "rdt_server_port": 30002,
+    "realtime_remote_port": 30003,
+    "realtime_local_port": 30004,
+    "tcp_hal_ip": "127.0.0.1",
+    "tcp_hal_port": 30110,
+    "programs_dir": "programs",
+    "jog_accel_ratio_at_full_speed": 0.5,
+    "jog_rotation_speed_deg_s": 15.0,
+    "home_pose": [0.0, 0.0, 0.0, 0.0, -90.0, 21.481759900796824],
+    "kinematic_limits": {
+        "joint_velocity_nominal_deg_s": 360.0,
+        "joint_accel_nominal_deg_s2": 720.0,
+        "cart_velocity_nominal_mm_s": 1000.0,
+        "cart_accel_nominal_mm_s2": 2000.0,
+        "cart_rot_velocity_nominal_deg_s": 180.0,
+        "cart_rot_accel_nominal_deg_s2": 360.0,
+        "joint_velocity_limit_deg_s": 1000.0
+    }
+}

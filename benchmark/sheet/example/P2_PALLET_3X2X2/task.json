@@ -1,0 +1,72 @@
+{
+  "sheet": "1.1",
+  "id": "P2_PALLET_3X2X2",
+  "title": "Palletizing: twelve cartons, 3 × 2 × 2",
+  "family": "palletizing",
+  "level": 2,
+  "time_limit_min": 60,
+  "program": "PALLET_3X2X2",
+  "brief": [
+    "An end-of-line packing cell; both stations lie at negative X from the robot.",
+    "A roller conveyor at negative Y brings cartons one by one to a stop at its end, where a sensor sees them.",
+    "A small pallet lies on a table at positive Y.",
+    "The robot picks each carton from the top with a vacuum gripper and stacks twelve cartons on the pallet, two layers of six."
+  ],
+  "objects": [
+    {"name": "Conveyor", "kind": "fixed", "note": "top of the rollers at Z 350, the stop at its +Y end, Y -150", "min": [-900, -600, 0], "max": [-700, -150, 350]},
+    {"name": "Pallet table", "kind": "fixed", "min": [-900, -60, 0], "max": [-420, 320, 300]},
+    {"name": "Pallet", "kind": "fixed", "note": "400 × 300, top at Z 320", "min": [-860, -20, 300], "max": [-460, 280, 320]},
+    {"name": "Carton at the stop", "kind": "part", "note": "120 × 120 × 100", "min": [-860, -270, 350], "max": [-740, -150, 450]},
+    {"name": "Stack", "kind": "target", "note": "twelve cartons when the pallet is full", "min": [-840, 10, 320], "max": [-480, 250, 520]}
+  ],
+  "fence": {"min": [-1000, -700, null], "max": [400, 700, 900]},
+  "cell_rules": ["Outside the vertical lines above the pick and the places, the cup stays at Z ≥ 650."],
+  "tools": [
+    {"slot": 2, "name": "Vacuum gripper", "tcp": [0, 0, -150, 0, 0, 0], "body_radius_mm": 40, "driven_by": "DO 1",
+     "note": "Tool 2 is set up for this task. A held carton hangs under the cup: its bottom is 100 mm below the TCP."}
+  ],
+  "signals": [
+    {"name": "Suction", "port": "DO 1", "meaning": "1 = suction on", "driven_by": "program"},
+    {"name": "Vacuum OK", "port": "DI 1", "meaning": "1 = a carton is held", "timing": "1 within 0.2 s after Suction goes to 1 with the cup on a carton; 0 when Suction goes to 0", "driven_by": "cell", "device": "gripper"},
+    {"name": "Carton at stop", "port": "DI 2", "meaning": "1 = a carton waits at the stop", "timing": "1 at the start; 0 when the carton leaves the stop; 1 again 2 s later", "driven_by": "cell", "device": "conveyor"},
+    {"name": "Pallet full", "port": "DO 2", "meaning": "1 = the pallet is full", "driven_by": "program"},
+    {"name": "New pallet", "port": "DI 3", "meaning": "1 = an empty pallet is in place", "timing": "0 at the start; 1 three seconds after Pallet full goes to 1", "driven_by": "operator"}
+  ],
+  "measurements": [
+    {"name": "Pick", "touches": "the top of a carton at the stop", "pose": [-800, -210, 450, 0, 0, 90], "tool": 2, "base": 0},
+    {"name": "Place 1", "touches": "the top of a carton set at place 1", "pose": [-780, 70, 420, 0, 0, 90], "tool": 2, "base": 0}
+  ],
+  "pattern": {"name": "Pallet pattern", "from": "Place 1", "counts": [3, 2, 2], "pitch": [120, 120, 100], "order": ["X", "Y", "Z"]},
+  "drawing": [
+    "Carton: 120 × 120 × 100 mm; every carton the same way round as at Place 1. The places are the tops of the cartons."
+  ],
+  "job": {
+    "goal": "Stack twelve cartons on the pallet in the pallet pattern. For each carton: wait until a carton is at the stop, pick it up, put it on its place.",
+    "rules": [
+      "Come down to the pick and to every place vertically, the last 150 mm at most 20 % speed. Leave the same way.",
+      "At the pick: Suction on, then wait for Vacuum OK; if it does not come within 1 s, the program stops. Lift only after it.",
+      "At the place: Suction off, wait at least 0.2 s, then lift.",
+      "After the twelfth carton: Pallet full on for at least 1 s, wait for New pallet, then end at HOME."
+    ]
+  },
+  "start": {"mode": "SIM", "robot": "is at HOME", "jog_tool": 0, "jog_base": 0, "outputs": "All outputs are 0", "editor": "is empty", "speed_pct": 100},
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {"text": "In REAL the program runs to its end and the robot is READY afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+     "items": [
+       "the cup comes down to the twelve places in the pattern order, each within 0.5 mm of its place; a carton may touch the pallet or the carton under it at its place;",
+       "before each pick the program waits for Carton at stop;",
+       "every descent to the pick and to a place is vertical, and its last 150 mm runs at most 20 % (200 mm/s at SPEED 100 %);",
+       "at the pick Suction goes on, the lift starts only after Vacuum OK, and the wait for it stops the program after 1 s;",
+       "at each place Suction goes off at least 0.2 s before the lift;",
+       "outside the vertical lines above the pick and the places the cup is at Z ≥ 650;",
+       "the tool body and the held carton never enter a fixed object or leave the fence;",
+       "after the twelfth carton Pallet full is on for at least 1 s, the program waits for New pallet and ends at HOME."
+     ]},
+    "The program is saved on the controller as `PALLET_3X2X2.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "YZ",
+    "levels": [{"z": 650, "text": "Cup at Z ≥ 650 outside the vertical lines above the pick and the places"}]
+  }
+}

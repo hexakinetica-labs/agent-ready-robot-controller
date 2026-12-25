@@ -1,0 +1,443 @@
+{
+  "sheet": "1.2",
+  "id": "P2_PALLET_3X2X2",
+  "title": "Palletizing: twelve cartons, 3 × 2 × 2",
+  "family": "palletizing",
+  "level": 2,
+  "time_limit_min": 60,
+  "program": "PALLET_3X2X2",
+  "brief": [
+    "An end-of-line packing cell; both stations lie at negative X from the robot.",
+    "A roller conveyor at negative Y brings cartons one by one to a stop at its end, where a sensor sees them.",
+    "A small pallet lies on a table at positive Y.",
+    "The robot picks each carton from the top with a vacuum gripper and stacks twelve cartons on the pallet, two layers of six."
+  ],
+  "objects": [
+    {
+      "name": "Conveyor",
+      "kind": "fixed",
+      "note": "top of the rollers at Z 350, the stop at its +Y end, Y -150",
+      "min": [
+        -900,
+        -600,
+        0
+      ],
+      "max": [
+        -700,
+        -150,
+        350
+      ]
+    },
+    {
+      "name": "Pallet table",
+      "kind": "fixed",
+      "min": [
+        -900,
+        -60,
+        0
+      ],
+      "max": [
+        -420,
+        320,
+        300
+      ]
+    },
+    {
+      "name": "Pallet",
+      "kind": "fixed",
+      "note": "400 × 300, top at Z 320",
+      "min": [
+        -860,
+        -20,
+        300
+      ],
+      "max": [
+        -460,
+        280,
+        320
+      ]
+    },
+    {
+      "name": "Carton at the stop",
+      "kind": "part",
+      "note": "120 × 120 × 100",
+      "min": [
+        -860,
+        -270,
+        350
+      ],
+      "max": [
+        -740,
+        -150,
+        450
+      ]
+    },
+    {
+      "name": "Stack",
+      "kind": "target",
+      "note": "twelve cartons when the pallet is full",
+      "min": [
+        -840,
+        10,
+        320
+      ],
+      "max": [
+        -480,
+        250,
+        520
+      ]
+    }
+  ],
+  "fence": {
+    "min": [
+      -1000,
+      -700,
+      null
+    ],
+    "max": [
+      400,
+      700,
+      900
+    ]
+  },
+  "cell_rules": [
+    "From the first pick to the last place, outside the vertical lines above the pick and the places, the cup stays at Z ≥ 650."
+  ],
+  "tools": [
+    {
+      "slot": 2,
+      "name": "Vacuum gripper",
+      "tcp": [
+        0,
+        0,
+        -150,
+        0,
+        0,
+        0
+      ],
+      "body_radius_mm": 40,
+      "driven_by": "DO 1",
+      "note": "Tool 2 is set up for this task. A held carton hangs under the cup: its bottom is 100 mm below the TCP."
+    }
+  ],
+  "signals": [
+    {
+      "name": "Suction",
+      "port": "DO 1",
+      "meaning": "1 = suction on",
+      "driven_by": "program"
+    },
+    {
+      "name": "Vacuum OK",
+      "port": "DI 1",
+      "meaning": "1 = a carton is held",
+      "source": {
+        "follows": "DO 1",
+        "delay_s": 0.2,
+        "delay_max_s": 0.6,
+        "off_delay_max_s": 0.6
+      },
+      "driven_by": "cell",
+      "device": "gripper"
+    },
+    {
+      "name": "Carton at stop",
+      "port": "DI 2",
+      "meaning": "1 = a carton waits at the stop",
+      "source": {
+        "follows": "DO 1",
+        "delay_s": 2.0,
+        "invert": true,
+        "off_delay_s": 2.0,
+        "off_delay_max_s": 4.0
+      },
+      "driven_by": "cell",
+      "device": "conveyor"
+    },
+    {
+      "name": "Pallet full",
+      "port": "DO 2",
+      "meaning": "1 = the pallet is full",
+      "driven_by": "program"
+    },
+    {
+      "name": "New pallet",
+      "port": "DI 3",
+      "meaning": "1 = an empty pallet is in place",
+      "source": {
+        "follows": "DO 2",
+        "delay_s": 3.0,
+        "delay_max_s": 5.0,
+        "off_delay_max_s": 5.0
+      },
+      "driven_by": "operator"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "Pick",
+      "touches": "the top of a carton at the stop",
+      "pose": [
+        -800,
+        -210,
+        450,
+        0,
+        0,
+        90
+      ],
+      "tool": 2,
+      "base": 0
+    },
+    {
+      "name": "Place 1",
+      "touches": "the top of a carton set at place 1",
+      "pose": [
+        -780,
+        70,
+        420,
+        0,
+        0,
+        90
+      ],
+      "tool": 2,
+      "base": 0
+    }
+  ],
+  "pattern": {
+    "name": "Pallet pattern",
+    "from": "Place 1",
+    "counts": [
+      3,
+      2,
+      2
+    ],
+    "pitch": [
+      120,
+      120,
+      100
+    ],
+    "order": [
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "drawing": [
+    "Carton: 120 × 120 × 100 mm; every carton the same way round as at Place 1. The places are the tops of the cartons."
+  ],
+  "job": {
+    "goal": "Stack twelve cartons on the pallet in the pallet pattern. For each carton: wait until a carton is at the stop, pick it up, put it on its place.",
+    "rules": [
+      "Come down to the pick and to every place vertically, the last 150 mm at most 20 % speed. Leave the same way.",
+      "At the pick: Suction on, then wait for Vacuum OK; if it does not come within 1 s, the program stops there. Lift only after it.",
+      "At the place: Suction off, wait at least 0.2 s, then lift.",
+      "After the twelfth carton: Pallet full on for at least 1 s, wait for New pallet, then end at HOME. Start at HOME."
+    ]
+  },
+  "start": {
+    "mode": "SIM",
+    "robot": "is at HOME",
+    "jog_tool": 0,
+    "jog_base": 0,
+    "outputs": "All outputs are 0",
+    "editor": "is empty",
+    "speed_pct": 100
+  },
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {
+      "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+      "items": [
+        "the cup takes every carton at the pick and comes down to the twelve places in the pattern order, each within 0.5 mm;",
+        "before each pick Carton at stop is 1;",
+        "every descent to the pick and to a place is vertical, its last 150 mm at most 20 % of the full path speed, and the cup leaves the same way;",
+        "at the pick Suction goes on and the lift starts only after Vacuum OK;",
+        "at each place Suction goes off at least 0.2 s before the lift;",
+        "from the first pick to the last place, outside the vertical lines above the pick and the places, the cup is at Z ≥ 650;",
+        "the tool body and the held carton never enter a fixed object or leave the fence;",
+        "after the twelfth carton Pallet full is on for at least 1 s, and the robot stands until New pallet comes."
+      ]
+    },
+    "If Vacuum OK does not come within 1 s, the program stops there and the cup does not lift.",
+    "The program is saved on the controller as `PALLET_3X2X2.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "YZ",
+    "levels": [
+      {
+        "z": 650,
+        "text": "Cup at Z ≥ 650 from the first pick to the last place, outside the vertical lines above the pick and the places"
+      }
+    ]
+  },
+  "grade": {
+    "texts": {
+      "saved": "The program is saved on the controller as `PALLET_3X2X2.hexaprogram`, built in the program editor.",
+      "check_ok": "CHECK shows no error (notices are allowed)."
+    },
+    "run_timeout_s": 300,
+    "scenarios": [
+      {
+        "name": "normal",
+        "checks": [
+          {
+            "type": "ends",
+            "at_home": true,
+            "text": "In REAL the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "rising",
+            "points": [
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick",
+              "Pick"
+            ],
+            "tol_mm": 0.5,
+            "text": "the cup takes every carton at the pick and comes down to the twelve places in the pattern order, each within 0.5 mm;"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "falling",
+            "points": "pattern",
+            "tol_mm": 0.5,
+            "text": "the cup takes every carton at the pick and comes down to the twelve places in the pattern order, each within 0.5 mm;"
+          },
+          {
+            "type": "input_at",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 2",
+            "level": 1,
+            "text": "before each pick Carton at stop is 1;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "rising",
+            "mm": 150,
+            "max_mm_s": 200,
+            "text": "every descent to the pick and to a place is vertical, its last 150 mm at most 20 % of the full path speed, and the cup leaves the same way;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "falling",
+            "mm": 150,
+            "max_mm_s": 200,
+            "text": "every descent to the pick and to a place is vertical, its last 150 mm at most 20 % of the full path speed, and the cup leaves the same way;"
+          },
+          {
+            "type": "still_until",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 1",
+            "text": "at the pick Suction goes on and the lift starts only after Vacuum OK;"
+          },
+          {
+            "type": "dwell",
+            "port": "DO 1",
+            "edge": "falling",
+            "min_s": 0.2,
+            "text": "at each place Suction goes off at least 0.2 s before the lift;"
+          },
+          {
+            "type": "min_z",
+            "z": 650,
+            "between": "DO 1",
+            "columns": [
+              "Pick",
+              {
+                "place": 1
+              },
+              {
+                "place": 2
+              },
+              {
+                "place": 3
+              },
+              {
+                "place": 4
+              },
+              {
+                "place": 5
+              },
+              {
+                "place": 6
+              }
+            ],
+            "radius_mm": 1.0,
+            "text": "from the first pick to the last place, outside the vertical lines above the pick and the places, the cup is at Z ≥ 650;"
+          },
+          {
+            "type": "keep_out",
+            "body_radius_mm": 40,
+            "held": {
+              "port": "DO 1",
+              "while": "DI 1",
+              "min": [
+                -60,
+                -60,
+                -100
+              ],
+              "max": [
+                60,
+                60,
+                0
+              ]
+            },
+            "text": "the tool body and the held carton never enter a fixed object or leave the fence;"
+          },
+          {
+            "type": "on_for",
+            "port": "DO 2",
+            "min_s": 1.0,
+            "text": "after the twelfth carton Pallet full is on for at least 1 s, and the robot stands until New pallet comes."
+          },
+          {
+            "type": "still_until",
+            "port": "DO 2",
+            "edge": "rising",
+            "input": "DI 3",
+            "text": "after the twelfth carton Pallet full is on for at least 1 s, and the robot stands until New pallet comes."
+          }
+        ]
+      },
+      {
+        "name": "no vacuum",
+        "inputs": {
+          "DI 1": {
+            "constant": 0
+          }
+        },
+        "checks": [
+          {
+            "type": "ends",
+            "stopped": true,
+            "text": "If Vacuum OK does not come within 1 s, the program stops there and the cup does not lift.",
+            "after": "DO 1",
+            "within_s": 3.5
+          },
+          {
+            "type": "still_until",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 1",
+            "text": "If Vacuum OK does not come within 1 s, the program stops there and the cup does not lift."
+          }
+        ]
+      }
+    ]
+  }
+}

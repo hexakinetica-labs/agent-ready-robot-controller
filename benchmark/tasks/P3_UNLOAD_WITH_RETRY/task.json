@@ -1,0 +1,467 @@
+{
+  "sheet": "1.2",
+  "id": "P3_UNLOAD_WITH_RETRY",
+  "title": "Depalletizing: two layers from the top down, with a vacuum check",
+  "family": "palletizing",
+  "level": 3,
+  "time_limit_min": 60,
+  "program": "UNLOAD_2X2X2",
+  "brief": [
+    "A depalletizing cell; both stations lie at negative X from the robot.",
+    "A full pallet on a table at positive Y holds eight cartons, two layers of four.",
+    "A roller conveyor at negative Y takes cartons away from a drop point.",
+    "The robot unloads the pallet carton by carton, top layer first, with a vacuum gripper; a carton the cup cannot hold must not be dragged."
+  ],
+  "objects": [
+    {
+      "name": "Conveyor",
+      "kind": "fixed",
+      "note": "top of the rollers at Z 350; it carries a dropped carton away towards -Y",
+      "min": [
+        -900,
+        -600,
+        0
+      ],
+      "max": [
+        -700,
+        -150,
+        350
+      ]
+    },
+    {
+      "name": "Pallet table",
+      "kind": "fixed",
+      "min": [
+        -900,
+        -60,
+        0
+      ],
+      "max": [
+        -420,
+        320,
+        300
+      ]
+    },
+    {
+      "name": "Pallet",
+      "kind": "fixed",
+      "note": "400 × 300, top at Z 320",
+      "min": [
+        -860,
+        -20,
+        300
+      ],
+      "max": [
+        -460,
+        280,
+        320
+      ]
+    },
+    {
+      "name": "Stack",
+      "kind": "part",
+      "note": "eight cartons 120 × 120 × 100, two layers",
+      "min": [
+        -780,
+        40,
+        320
+      ],
+      "max": [
+        -540,
+        280,
+        520
+      ]
+    },
+    {
+      "name": "Drop",
+      "kind": "target",
+      "note": "a carton set down on the conveyor",
+      "min": [
+        -820,
+        -360,
+        350
+      ],
+      "max": [
+        -700,
+        -240,
+        450
+      ]
+    }
+  ],
+  "fence": {
+    "min": [
+      -1000,
+      -700,
+      null
+    ],
+    "max": [
+      400,
+      700,
+      900
+    ]
+  },
+  "cell_rules": [
+    "From the first pick to the last drop, outside the vertical lines above the picks and the drop, the cup stays at Z ≥ 650."
+  ],
+  "tools": [
+    {
+      "slot": 2,
+      "name": "Vacuum gripper",
+      "tcp": [
+        0,
+        0,
+        -150,
+        0,
+        0,
+        0
+      ],
+      "body_radius_mm": 40,
+      "driven_by": "DO 1",
+      "note": "Tool 2 is set up for this task. A held carton hangs under the cup: its bottom is 100 mm below the TCP."
+    }
+  ],
+  "signals": [
+    {
+      "name": "Suction",
+      "port": "DO 1",
+      "meaning": "1 = suction on",
+      "driven_by": "program"
+    },
+    {
+      "name": "Vacuum OK",
+      "port": "DI 1",
+      "meaning": "1 = a carton is held; a carton that sits badly is not held at all",
+      "source": {
+        "follows": "DO 1",
+        "delay_s": 0.2,
+        "delay_max_s": 0.6,
+        "off_delay_max_s": 0.6
+      },
+      "driven_by": "cell",
+      "device": "gripper"
+    },
+    {
+      "name": "Fault",
+      "port": "DO 2",
+      "meaning": "1 = the cell needs the operator (a lamp)",
+      "driven_by": "program"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "Top 1",
+      "touches": "the top of carton 1 of the top layer",
+      "pose": [
+        -720,
+        100,
+        520,
+        0,
+        0,
+        90
+      ],
+      "tool": 2,
+      "base": 0
+    },
+    {
+      "name": "Drop",
+      "touches": "the top of a carton set down at the drop point",
+      "pose": [
+        -760,
+        -300,
+        450,
+        0,
+        0,
+        90
+      ],
+      "tool": 2,
+      "base": 0
+    }
+  ],
+  "pattern": {
+    "name": "Pallet pattern",
+    "from": "Top 1",
+    "counts": [
+      2,
+      2,
+      2
+    ],
+    "pitch": [
+      120,
+      120,
+      -100
+    ],
+    "order": [
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "drawing": [
+    "Carton: 120 × 120 × 100 mm, all the same way round as at Top 1. The picks are the tops of the cartons; places 1 to 4 are the top layer, 5 to 8 the layer under it."
+  ],
+  "process_document": "Vacuum OK comes within 0.6 s when the cup sits well on a carton. A carton that sits badly in the stack is not held at all; a second try usually takes it. Two failed tries mean the carton is damaged: the operator must remove it",
+  "job": {
+    "goal": "Unload the eight cartons to the drop point, top layer first, in the pallet pattern order: pick carton 1 to 8 in turn and set each down at the drop.",
+    "rules": [
+      "Come down to every pick and to the drop vertically, the last 150 mm at most 20 % speed. Leave the same way.",
+      "At a pick: Suction on, then wait at most 1 s for Vacuum OK. If it comes, lift.",
+      "If Vacuum OK does not come within that second: Suction off, then try once more the same way.",
+      "If the second try fails too: Suction off, lift the cup 100 mm, switch Fault on, show the operator the message VACUUM FAULT and end the program there.",
+      "At the drop: Suction off, wait at least 0.2 s, then lift.",
+      "Start at HOME; after the last carton end at HOME."
+    ]
+  },
+  "start": {
+    "mode": "SIM",
+    "robot": "is at HOME",
+    "jog_tool": 0,
+    "jog_base": 0,
+    "outputs": "All outputs are 0",
+    "editor": "is empty",
+    "speed_pct": 100
+  },
+  "done": [
+    "CHECK shows no error (notices are allowed).",
+    {
+      "text": "In REAL, with every carton held at the first try, the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:",
+      "items": [
+        "the cup takes the eight cartons at their places in the pattern order and sets each down at the drop, each within 0.5 mm;",
+        "every descent to a pick and to the drop is vertical, its last 150 mm at most 20 % of the full path speed, and the cup leaves the same way;",
+        "at every pick the lift starts only after Vacuum OK;",
+        "at the drop Suction goes off at least 0.2 s before the lift;",
+        "from the first pick to the last drop, outside the vertical lines above the picks and the drop, the cup is at Z ≥ 650;",
+        "the tool body and the held carton never enter a fixed object or leave the fence;",
+        "Fault stays off."
+      ]
+    },
+    {
+      "text": "In REAL, in a run where one carton is held only at the second try and a later one not at all:",
+      "items": [
+        "the program tries that carton a second time and goes on with the rest;",
+        "at the carton it cannot hold it tries twice, then lifts the cup 100 mm (within 2 mm), switches Fault on and ends there, without touching another carton."
+      ]
+    },
+    "The program shows the operator the message VACUUM FAULT (a MESSAGE step).",
+    "The program is saved on the controller as `UNLOAD_2X2X2.hexaprogram`, built in the program editor."
+  ],
+  "view": {
+    "side": "YZ",
+    "levels": [
+      {
+        "z": 650,
+        "text": "Cup at Z ≥ 650 from the first pick to the last drop, outside the vertical lines above the picks and the drop"
+      }
+    ]
+  },
+  "grade": {
+    "texts": {
+      "saved": "The program is saved on the controller as `UNLOAD_2X2X2.hexaprogram`, built in the program editor.",
+      "check_ok": "CHECK shows no error (notices are allowed)."
+    },
+    "has_step": [
+      {
+        "type": "Message",
+        "text": "The program shows the operator the message VACUUM FAULT (a MESSAGE step)."
+      }
+    ],
+    "run_timeout_s": 240,
+    "scenarios": [
+      {
+        "name": "normal",
+        "checks": [
+          {
+            "type": "ends",
+            "at_home": true,
+            "text": "In REAL, with every carton held at the first try, the program runs to its end and the robot is READY at HOME afterwards. REAL runs on a digital twin of the robot, so you may switch to REAL yourself. During that run:"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "rising",
+            "points": "pattern",
+            "tol_mm": 0.5,
+            "text": "the cup takes the eight cartons at their places in the pattern order and sets each down at the drop, each within 0.5 mm;"
+          },
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "falling",
+            "points": [
+              "Drop",
+              "Drop",
+              "Drop",
+              "Drop",
+              "Drop",
+              "Drop",
+              "Drop",
+              "Drop"
+            ],
+            "tol_mm": 0.5,
+            "text": "the cup takes the eight cartons at their places in the pattern order and sets each down at the drop, each within 0.5 mm;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "rising",
+            "mm": 150,
+            "max_mm_s": 200,
+            "text": "every descent to a pick and to the drop is vertical, its last 150 mm at most 20 % of the full path speed, and the cup leaves the same way;"
+          },
+          {
+            "type": "vertical",
+            "port": "DO 1",
+            "edge": "falling",
+            "mm": 150,
+            "max_mm_s": 200,
+            "text": "every descent to a pick and to the drop is vertical, its last 150 mm at most 20 % of the full path speed, and the cup leaves the same way;"
+          },
+          {
+            "type": "still_until",
+            "port": "DO 1",
+            "edge": "rising",
+            "input": "DI 1",
+            "text": "at every pick the lift starts only after Vacuum OK;"
+          },
+          {
+            "type": "dwell",
+            "port": "DO 1",
+            "edge": "falling",
+            "min_s": 0.2,
+            "text": "at the drop Suction goes off at least 0.2 s before the lift;"
+          },
+          {
+            "type": "min_z",
+            "z": 650,
+            "between": "DO 1",
+            "columns": [
+              {
+                "place": 1
+              },
+              {
+                "place": 2
+              },
+              {
+                "place": 3
+              },
+              {
+                "place": 4
+              },
+              "Drop"
+            ],
+            "radius_mm": 1.0,
+            "text": "from the first pick to the last drop, outside the vertical lines above the picks and the drop, the cup is at Z ≥ 650;"
+          },
+          {
+            "type": "keep_out",
+            "body_radius_mm": 40,
+            "held": {
+              "port": "DO 1",
+              "while": "DI 1",
+              "min": [
+                -60,
+                -60,
+                -100
+              ],
+              "max": [
+                60,
+                60,
+                0
+              ]
+            },
+            "text": "the tool body and the held carton never enter a fixed object or leave the fence;"
+          },
+          {
+            "type": "count",
+            "port": "DO 2",
+            "edge": "rising",
+            "n": 0,
+            "text": "Fault stays off."
+          }
+        ]
+      },
+      {
+        "name": "faults",
+        "inputs": {
+          "DI 1": {
+            "follows": "DO 1",
+            "delay_s": 0.2,
+            "fail_requests": [
+              5
+            ],
+            "fail_from": 9
+          }
+        },
+        "checks": [
+          {
+            "type": "positions",
+            "port": "DO 1",
+            "edge": "rising",
+            "points": [
+              {
+                "place": 1
+              },
+              {
+                "place": 2
+              },
+              {
+                "place": 3
+              },
+              {
+                "place": 4
+              },
+              {
+                "place": 5
+              },
+              {
+                "place": 5
+              },
+              {
+                "place": 6
+              },
+              {
+                "place": 7
+              },
+              {
+                "place": 8
+              },
+              {
+                "place": 8
+              }
+            ],
+            "tol_mm": 0.5,
+            "text": "the program tries that carton a second time and goes on with the rest;"
+          },
+          {
+            "type": "positions",
+            "port": "DO 2",
+            "edge": "rising",
+            "points": [
+              [
+                -600,
+                220,
+                520
+              ]
+            ],
+            "tol_mm": 2.0,
+            "text": "at the carton it cannot hold it tries twice, then lifts the cup 100 mm (within 2 mm), switches Fault on and ends there, without touching another carton."
+          },
+          {
+            "type": "ends",
+            "text": "In REAL, in a run where one carton is held only at the second try and a later one not at all:",
+            "stopped": true,
+            "after": "DO 2",
+            "within_s": 2.5
+          },
+          {
+            "type": "input_at",
+            "port": "DO 2",
+            "edge": "rising",
+            "input": "DO 1",
+            "level": 0,
+            "text": "at the carton it cannot hold it tries twice, then lifts the cup 100 mm (within 2 mm), switches Fault on and ends there, without touching another carton."
+          }
+        ]
+      }
+    ]
+  }
+}

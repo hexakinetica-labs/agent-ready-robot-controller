@@ -1,0 +1,91 @@
+{
+    "formatVersion": 2,
+    "program": {
+        "name": "SyncedProgram",
+        "steps": [
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 0,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 90.0,
+                    "x": -650.0,
+                    "y": -100.0,
+                    "z": 500.0
+                },
+                "comment": "Point 2",
+                "id": 1,
+                "speed_ratio": 60.0,
+                "tool_id": 0,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 90.0,
+                    "x": -650.0,
+                    "y": 100.0,
+                    "z": 500.0
+                },
+                "cart_via": {
+                    "rx": -6.503990185484467e-15,
+                    "ry": -8.311474085170453e-16,
+                    "rz": 90.00014224801193,
+                    "x": -549.999834287664,
+                    "y": -1.037331552101485e-05,
+                    "z": 500.0017475652677
+                },
+                "comment": "Point 4",
+                "id": 2,
+                "speed_ratio": 20.0,
+                "tool_id": 0,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 90.0,
+                    "x": -650.0,
+                    "y": -100.0,
+                    "z": 500.0
+                },
+                "cart_via": {
+                    "rx": -2.0668625159905122e-14,
+                    "ry": 4.537570434940463e-16,
+                    "rz": 90.00002443004223,
+                    "x": -749.9715414179435,
+                    "y": -8.688110969372331e-08,
+                    "z": 499.9999873820938
+                },
+                "comment": "Point 5",
+                "id": 3,
+                "speed_ratio": 20.0,
+                "tool_id": 0,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 4,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            }
+        ]
+    }
+}

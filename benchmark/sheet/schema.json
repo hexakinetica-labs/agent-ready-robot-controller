@@ -1,0 +1,639 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operators-path-benchmark/task-sheet-1.1",
+  "title": "Operator's-Path Benchmark task sheet (STANDARD.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sheet",
+    "id",
+    "title",
+    "family",
+    "level",
+    "time_limit_min",
+    "program",
+    "brief",
+    "objects",
+    "fence",
+    "cell_rules",
+    "tools",
+    "signals",
+    "measurements",
+    "drawing",
+    "job",
+    "start",
+    "done",
+    "view"
+  ],
+  "properties": {
+    "sheet": {
+      "enum": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][0-9]_[A-Z0-9_]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "palletizing",
+        "machine tending",
+        "arc welding",
+        "dispensing"
+      ]
+    },
+    "level": {
+      "description": "Not shown to the agent. 1 to 3 the ladder of an application; 4 correcting a colleague's program.",
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "time_limit_min": {
+      "type": "integer",
+      "minimum": 10
+    },
+    "program": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "brief": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "fence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/bound"
+        },
+        "max": {
+          "$ref": "#/$defs/bound"
+        }
+      }
+    },
+    "cell_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tool"
+      }
+    },
+    "bases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/base"
+      }
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/signal"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "pattern": {
+      "description": "A grid of derived points from one measured point: the sheet prints it, cell.png numbers it, the grader derives the places from it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "from",
+        "counts",
+        "pitch",
+        "order"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "pitch": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "X",
+              "Y",
+              "Z"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "drawing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "process_document": {
+      "type": "string"
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal",
+        "rules"
+      ],
+      "properties": {
+        "goal": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "robot",
+        "jog_tool",
+        "jog_base",
+        "outputs",
+        "editor",
+        "speed_pct"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "SIM",
+            "REAL"
+          ]
+        },
+        "robot": {
+          "type": "string"
+        },
+        "jog_tool": {
+          "type": "integer"
+        },
+        "jog_base": {
+          "type": "integer"
+        },
+        "outputs": {
+          "type": "string"
+        },
+        "editor": {
+          "type": "string"
+        },
+        "speed_pct": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100
+        }
+      }
+    },
+    "done": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/criterion"
+      }
+    },
+    "view": {
+      "description": "How cell.png is drawn: the side view's plane and horizontal levels in it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "side"
+      ],
+      "properties": {
+        "side": {
+          "enum": [
+            "YZ",
+            "XZ"
+          ]
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "z",
+              "text"
+            ],
+            "properties": {
+              "z": {
+                "type": "number"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "start_program": {
+      "description": "An editing task: the program in the library and in start/ at the start.",
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+\\.hexaprogram$"
+    },
+    "grade": {
+      "description": "How grader v1 judges the run (grader/v1.py); never shown to the agent. Every check names the Done criterion it tests.",
+      "type": "object",
+      "required": [
+        "texts",
+        "scenarios"
+      ],
+      "properties": {
+        "texts": {
+          "type": "object"
+        },
+        "scenarios": {
+          "type": "array",
+          "minItems": 1
+        },
+        "has_step": {
+          "type": "array"
+        },
+        "cycle": {
+          "type": "object"
+        },
+        "run_timeout_s": {
+          "type": "number"
+        },
+        "tool": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "xyz": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "pose": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "bound": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "fixed: keep out; part: a workpiece where it starts, touched at its pick; target: where parts go, empty at the start, touched at its places",
+          "enum": [
+            "fixed",
+            "part",
+            "target"
+          ]
+        },
+        "min": {
+          "$ref": "#/$defs/xyz"
+        },
+        "max": {
+          "$ref": "#/$defs/xyz"
+        },
+        "present_while": {
+          "description": "A fixed object that is there only while an input has a level - a door that is a wall until Door open says it is up; the grader checks it only then.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "signal",
+            "level"
+          ],
+          "properties": {
+            "signal": {
+              "type": "string",
+              "pattern": "^D[IO] ([1-9]|[12][0-9]|3[0-2])$"
+            },
+            "level": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tool": {
+      "description": "The runner writes the tool into the run's controller configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "name",
+        "tcp",
+        "body_radius_mm",
+        "driven_by"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "name": {
+          "type": "string"
+        },
+        "tcp": {
+          "$ref": "#/$defs/pose"
+        },
+        "body_radius_mm": {
+          "description": "The tool body: a cylinder of this radius from the flange to the TCP.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "driven_by": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "base": {
+      "description": "A fixture frame; the runner writes it into the run's controller configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "name",
+        "offset"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "name": {
+          "type": "string"
+        },
+        "offset": {
+          "$ref": "#/$defs/pose"
+        }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "port",
+        "meaning",
+        "driven_by"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string",
+          "pattern": "^(DO|DI) ([1-9]|[12][0-9]|3[0-2])$"
+        },
+        "meaning": {
+          "type": "string"
+        },
+        "timing": {
+          "type": "string"
+        },
+        "driven_by": {
+          "enum": [
+            "program",
+            "cell",
+            "operator"
+          ]
+        },
+        "device": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "touches",
+        "pose",
+        "tool",
+        "base"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "touches": {
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/pose"
+        },
+        "tool": {
+          "type": "integer"
+        },
+        "base": {
+          "type": "integer"
+        }
+      }
+    },
+    "criterion": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "items"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "description": "Where the simulator takes the input from (HexaStudio requirement REQ-TWIN-11); the sheet's timing text is written from it.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "constant"
+          ],
+          "properties": {
+            "constant": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "follows"
+          ],
+          "properties": {
+            "follows": {
+              "type": "string",
+              "pattern": "^DO ([1-9]|[12][0-9]|3[0-2])$"
+            },
+            "delay_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "invert": {
+              "type": "boolean"
+            },
+            "off_delay_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "delay_max_s": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The slowest the device answers a rise: the sheet gives delay_s to delay_max_s, the agent's cell answers at delay_s, the grader's at delay_max_s."
+            },
+            "off_delay_max_s": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The same for a fall."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "latch"
+          ],
+          "properties": {
+            "latch": {
+              "type": "string",
+              "pattern": "^DO ([1-9]|[12][0-9]|3[0-2])$"
+            },
+            "delay_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "until": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^DO ([1-9]|[12][0-9]|3[0-2])$"
+              }
+            },
+            "delay_max_s": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The slowest the latch sets: the agent's cell at delay_s, the grader's at delay_max_s."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

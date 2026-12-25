@@ -1,0 +1,155 @@
+{
+    "formatVersion": 9,
+    "program": {
+        "name": "D4_BEAD",
+        "steps": [
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 0,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[7]=LOW",
+                "id": 1,
+                "io_port": 7,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -625.0,
+                    "y": -250.0,
+                    "z": 613.0
+                },
+                "comment": "Point 3",
+                "id": 2,
+                "speed_ratio": 100.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -625.0,
+                    "y": -250.0,
+                    "z": 563.0
+                },
+                "comment": "Point 4",
+                "id": 3,
+                "speed_ratio": 20.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -625.0,
+                    "y": -200.0,
+                    "z": 563.0
+                },
+                "comment": "Point 5",
+                "id": 4,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[7]=HIGH PASSING",
+                "id": 5,
+                "io_on_the_fly": true,
+                "io_port": 7,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -625.0,
+                    "y": 185.0,
+                    "z": 563.0
+                },
+                "comment": "Point 7",
+                "id": 6,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[7]=LOW PASSING",
+                "id": 7,
+                "io_on_the_fly": true,
+                "io_port": 7,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -625.0,
+                    "y": 200.0,
+                    "z": 563.0
+                },
+                "comment": "Point 9",
+                "id": 8,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -625.0,
+                    "y": 200.0,
+                    "z": 613.0
+                },
+                "comment": "Point 10",
+                "id": 9,
+                "speed_ratio": 50.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 10,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            }
+        ]
+    }
+}

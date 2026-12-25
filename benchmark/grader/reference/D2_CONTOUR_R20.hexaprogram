@@ -1,0 +1,287 @@
+{
+    "formatVersion": 9,
+    "program": {
+        "name": "D2_CONTOUR",
+        "steps": [
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 0,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[7]=LOW",
+                "id": 1,
+                "io_port": 7,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 0.0,
+                    "z": 613.0
+                },
+                "comment": "Point 3",
+                "id": 2,
+                "speed_ratio": 100.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 0.0,
+                    "z": 563.0
+                },
+                "comment": "Point 4",
+                "id": 3,
+                "speed_ratio": 20.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[7]=HIGH",
+                "id": 4,
+                "io_port": 7,
+                "io_state": true,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 80.0,
+                    "z": 563.0
+                },
+                "comment": "Point 6",
+                "id": 5,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -620.0,
+                    "y": 100.0,
+                    "z": 563.0
+                },
+                "cart_via": {
+                    "rx": -1.5609658062426212e-05,
+                    "ry": -9.87741793038302e-05,
+                    "rz": 0.0020000000134330577,
+                    "x": -605.8564820205083,
+                    "y": 94.14006849628308,
+                    "z": 563.0030091772535
+                },
+                "comment": "Point 8",
+                "id": 6,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -880.0,
+                    "y": 100.0,
+                    "z": 563.0
+                },
+                "comment": "Point 8",
+                "id": 7,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -900.0,
+                    "y": 80.0,
+                    "z": 563.0
+                },
+                "cart_via": {
+                    "rx": 1.7394849970961825e-13,
+                    "ry": 3.652261404231247e-13,
+                    "rz": 1.1131941385122311e-13,
+                    "x": -894.1312388050127,
+                    "y": 94.14247766800874,
+                    "z": 562.9998280418225
+                },
+                "comment": "Point 10",
+                "id": 8,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -900.0,
+                    "y": -80.0,
+                    "z": 563.0
+                },
+                "comment": "Point 10",
+                "id": 9,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -880.0,
+                    "y": -100.0,
+                    "z": 563.0
+                },
+                "cart_via": {
+                    "rx": -1.0294357354512575e-05,
+                    "ry": 9.9468720122888e-05,
+                    "rz": -8.830014934426395e-12,
+                    "x": -894.1419660548564,
+                    "y": -94.11080675284491,
+                    "z": 563.0009412926119
+                },
+                "comment": "Point 12",
+                "id": 10,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -620.0,
+                    "y": -100.0,
+                    "z": 563.0
+                },
+                "comment": "Point 12",
+                "id": 11,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 5.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": -80.0,
+                    "z": 563.0
+                },
+                "cart_via": {
+                    "rx": -1.510192793218866e-05,
+                    "ry": 9.88530821403201e-05,
+                    "rz": -1.3057767244767903e-11,
+                    "x": -605.868839757452,
+                    "y": -94.14225550185043,
+                    "z": 563.0004568214055
+                },
+                "comment": "Point 14",
+                "id": 12,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveC"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 0.0,
+                    "z": 563.0
+                },
+                "comment": "Point 14",
+                "id": 13,
+                "speed_ratio": 10.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "SET DO[7]=LOW",
+                "id": 14,
+                "io_port": 7,
+                "io_state": false,
+                "tool_id": 0,
+                "type": "SetDO"
+            },
+            {
+                "base_id": 0,
+                "blending_radius_mm": 0.0,
+                "cart_target": {
+                    "rx": 0.0,
+                    "ry": 0.0,
+                    "rz": 0.0,
+                    "x": -600.0,
+                    "y": 0.0,
+                    "z": 613.0
+                },
+                "comment": "Point 16",
+                "id": 15,
+                "speed_ratio": 50.0,
+                "tool_id": 5,
+                "type": "MoveL"
+            },
+            {
+                "base_id": 0,
+                "comment": "HOME",
+                "id": 16,
+                "speed_ratio": 30.0,
+                "tool_id": 0,
+                "type": "Home"
+            }
+        ]
+    }
+}

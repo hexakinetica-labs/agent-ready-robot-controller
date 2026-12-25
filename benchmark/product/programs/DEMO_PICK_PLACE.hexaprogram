@@ -1,0 +1,141 @@
+{
+ "formatVersion": 9,
+ "program": {
+  "name": "DEMO_PICK_PLACE",
+  "steps": [
+   {
+    "id": 0,
+    "type": "Comment",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "=== DEMO_PICK_PLACE: pick, traverse, place ==="
+   },
+   {
+    "id": 1,
+    "type": "MoveJ",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "ABOVE PICK",
+    "joint_target": [
+     9.049,
+     38.238,
+     34.951,
+     0.0,
+     -86.713,
+     -9.048240099203177
+    ],
+    "speed_ratio": 40.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 2,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "DOWN TO PICK",
+    "cart_target": {
+     "x": -878.976,
+     "y": -141.565,
+     "z": 506.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 30.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 3,
+    "type": "WaitTime",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "GRIP (dwell)",
+    "wait_duration_s": 0.8
+   },
+   {
+    "id": 4,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "LIFT",
+    "cart_target": {
+     "x": -878.976,
+     "y": -141.565,
+     "z": 606.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 5,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "TRAVERSE",
+    "cart_target": {
+     "x": -438.976,
+     "y": 138.435,
+     "z": 606.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 60.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 6,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "DOWN TO PLACE",
+    "cart_target": {
+     "x": -438.976,
+     "y": 138.435,
+     "z": 506.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 30.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 7,
+    "type": "WaitTime",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "RELEASE (dwell)",
+    "wait_duration_s": 0.8
+   },
+   {
+    "id": 8,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "LIFT CLEAR",
+    "cart_target": {
+     "x": -438.976,
+     "y": 138.435,
+     "z": 606.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 9,
+    "type": "Home",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "GO HOME",
+    "speed_ratio": 30.0
+   }
+  ]
+ }
+}

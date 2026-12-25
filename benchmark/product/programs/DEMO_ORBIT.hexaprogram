@@ -1,0 +1,107 @@
+{
+ "formatVersion": 9,
+ "program": {
+  "name": "DEMO_ORBIT",
+  "steps": [
+   {
+    "id": 0,
+    "type": "Comment",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "=== DEMO_ORBIT: full circle, two arcs ==="
+   },
+   {
+    "id": 1,
+    "type": "MoveJ",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "START ON CIRCLE",
+    "joint_target": [
+     -0.0,
+     -3.581,
+     -23.082,
+     -0.0,
+     -70.498,
+     -0.00024009920317524802
+    ],
+    "speed_ratio": 40.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 2,
+    "type": "MoveC",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "ARC 0->180",
+    "cart_target": {
+     "x": -858.976,
+     "y": -1.565,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "cart_via": {
+     "x": -658.976,
+     "y": 198.435,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 55.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 3,
+    "type": "MoveC",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "ARC 180->360",
+    "cart_target": {
+     "x": -458.976,
+     "y": -1.565,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "cart_via": {
+     "x": -658.976,
+     "y": -201.565,
+     "z": 586.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 55.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 4,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "RETREAT",
+    "cart_target": {
+     "x": -458.976,
+     "y": -1.565,
+     "z": 706.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 5,
+    "type": "Home",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "GO HOME",
+    "speed_ratio": 30.0
+   }
+  ]
+ }
+}

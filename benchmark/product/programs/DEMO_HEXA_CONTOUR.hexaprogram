@@ -1,0 +1,176 @@
+{
+ "formatVersion": 9,
+ "program": {
+  "name": "DEMO_HEXA_CONTOUR",
+  "steps": [
+   {
+    "id": 0,
+    "type": "Comment",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "=== DEMO_HEXA_CONTOUR: the Hexakinetica signature hexagon ==="
+   },
+   {
+    "id": 1,
+    "type": "MoveJ",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "START ABOVE V1",
+    "joint_target": [
+     20.004,
+     17.576,
+     12.208,
+     -0.0,
+     -84.632,
+     -20.004240099203173
+    ],
+    "speed_ratio": 40.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 2,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "APPROACH V1",
+    "cart_target": {
+     "x": -658.976,
+     "y": -241.565,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 3,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "EDGE V2",
+    "cart_target": {
+     "x": -451.13,
+     "y": -121.565,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 70.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 4,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "EDGE V3",
+    "cart_target": {
+     "x": -451.13,
+     "y": 118.435,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 70.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 5,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "EDGE V4",
+    "cart_target": {
+     "x": -658.976,
+     "y": 238.435,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 70.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 6,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "EDGE V5",
+    "cart_target": {
+     "x": -866.822,
+     "y": 118.435,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 70.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 7,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "EDGE V6",
+    "cart_target": {
+     "x": -866.822,
+     "y": -121.565,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 70.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 8,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "CLOSE V1",
+    "cart_target": {
+     "x": -658.976,
+     "y": -241.565,
+     "z": 566.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 70.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 9,
+    "type": "MoveL",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "RETREAT",
+    "cart_target": {
+     "x": -658.976,
+     "y": -241.565,
+     "z": 686.952,
+     "rx": 0.0,
+     "ry": -0.0,
+     "rz": 90.0
+    },
+    "speed_ratio": 50.0,
+    "blending_radius_mm": 0.0
+   },
+   {
+    "id": 10,
+    "type": "Home",
+    "tool_id": 0,
+    "base_id": 0,
+    "comment": "GO HOME",
+    "speed_ratio": 30.0
+   }
+  ]
+ }
+}
